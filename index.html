@@ -110,31 +110,51 @@
             </aside>
             <div class="app-chat">
               <div class="app-top" aria-hidden="true">
-                <span class="status"><span class="dot"></span> 128 documents indexed</span>
-                <span class="bell"><svg class="i"><use href="#i-bell" /></svg><b>1</b></span>
+                <span class="status"><span class="dot"></span> Private to this Mac · Ready</span>
+                <span class="bell" id="demo-bell"><svg class="i"><use href="#i-bell" /></svg><b>3</b></span>
+              </div>
+              <div class="expiry-pop" id="expiry-pop" hidden>
+                <div class="panel-head">
+                  <p>Expiry timeline</p>
+                  <span>Dates read from your indexed documents. Passports warn at six months.</span>
+                </div>
+                <div class="panel-body">
+                  <p class="timeline-label">Renew now</p>
+                  <ol class="timeline">
+                    <li>
+                      <div>
+                        <p>Leo Parking Permit</p>
+                        <span>Permit · 1 Jan 2027</span>
+                      </div>
+                      <b class="tag warn">In 32 days</b>
+                    </li>
+                    <li>
+                      <div>
+                        <p>Maya Passport</p>
+                        <span>Passport · 14 Mar 2027</span>
+                        <em>Many countries require six months of validity to travel.</em>
+                      </div>
+                      <b class="tag warn">In 5 months</b>
+                    </li>
+                    <li>
+                      <div>
+                        <p>Home Insurance</p>
+                        <span>Insurance · 1 May 2027</span>
+                      </div>
+                      <b class="tag warn">In 6 months</b>
+                    </li>
+                  </ol>
+                </div>
+                <div class="panel-foot">
+                  You'll get a Mac notification 6 months, 3 months, 1 month and 1 week before each
+                  date — including when Cogdex is closed.
+                </div>
               </div>
               <div class="chat" id="chat" aria-live="off">
-                <div class="msg user">When does Maya's passport expire?</div>
+                <div class="msg user">What's Maya's passport number?</div>
                 <div class="msg bot">
-                  Maya's passport expires on <strong>14 March 2027</strong>, about 4 months from now.
+                  Maya's passport number is <strong>A47291836</strong>.
                   <span class="source"><svg class="i"><use href="#i-file" /></svg> Passport_Maya.pdf</span>
-                </div>
-                <div class="msg user">Which of our documents expire in the next 12 months?</div>
-                <div class="msg bot">
-                  Five documents expire in the next 12 months:
-                  <table>
-                    <thead>
-                      <tr><th>Document</th><th>Type</th><th>Expires</th><th>Time left</th></tr>
-                    </thead>
-                    <tbody>
-                      <tr><td>Car Insurance Card</td><td>Insurance</td><td>15 Jan 2027</td><td><span class="tag warn">In 2 months</span></td></tr>
-                      <tr><td>Maya Passport</td><td>Passport</td><td>14 Mar 2027</td><td><span class="tag warn">In 4 months</span></td></tr>
-                      <tr><td>Vehicle Registration</td><td>Document</td><td>30 Apr 2027</td><td><span class="tag">In 6 months</span></td></tr>
-                      <tr><td>Leo Drivers Licence</td><td>Driver's licence</td><td>2 Jun 2027</td><td><span class="tag">In 7 months</span></td></tr>
-                      <tr><td>Home Insurance Declarations</td><td>Insurance</td><td>1 Aug 2027</td><td><span class="tag">In 9 months</span></td></tr>
-                    </tbody>
-                  </table>
-                  <span class="source"><svg class="i"><use href="#i-file" /></svg> 5 files</span>
                 </div>
               </div>
               <div class="composer" aria-hidden="true">
@@ -148,9 +168,21 @@
 
       <!-- Scenes the hero mockup plays through (see main.js). -->
       <template id="scenes">
-        <div data-q="When does Maya's passport expire?">
-          Maya's passport expires on <strong>14 March 2027</strong>, about 4 months from now.
+        <div data-q="What's Maya's passport number?">
+          Maya's passport number is <strong>A47291836</strong>.
           <span class="source"><svg class="i"><use href="#i-file" /></svg> Passport_Maya.pdf</span>
+        </div>
+        <div data-q="When does Maya's passport expire?">
+          Maya's passport expires on <strong>14 March 2027</strong>, about 3 months from now.
+          <span class="source"><svg class="i"><use href="#i-file" /></svg> Passport_Maya.pdf</span>
+        </div>
+        <div data-q="When does Leo's H-1B visa expire?">
+          Leo's H-1B visa is valid until <strong>30 September 2028</strong>.
+          <span class="source"><svg class="i"><use href="#i-file" /></svg> H1B_Visa_Leo.pdf</span>
+        </div>
+        <div data-q="When does Leo's I-797 expire?">
+          Leo's I-797 approval notice is valid until <strong>30 September 2028</strong>.
+          <span class="source"><svg class="i"><use href="#i-file" /></svg> I-797_Leo.pdf</span>
         </div>
         <div data-q="Give me all the birthdays that you know">
           Three dates of birth:
@@ -164,23 +196,7 @@
           </table>
           <span class="source"><svg class="i"><use href="#i-file" /></svg> 3 files</span>
         </div>
-        <div data-q="When did Maya and Sam get married?">
-          Maya and Sam were married on <strong>14 June 2018</strong>.
-          <span class="source"><svg class="i"><use href="#i-file" /></svg> Marriage_Certificate.pdf</span>
-        </div>
-        <div data-q="What's Maya's passport number?">
-          Maya's passport number is <strong>A47291836</strong>.
-          <span class="source"><svg class="i"><use href="#i-file" /></svg> Passport_Maya.pdf</span>
-        </div>
-        <div data-q="How much is the gas bill?">
-          The gas bill is <strong>$60.99</strong>.
-          <span class="source"><svg class="i"><use href="#i-file" /></svg> Gas_Bill.pdf</span>
-        </div>
-        <div data-q="What was our 2025 tax refund?">
-          Your 2025 tax refund was <strong>$2,184</strong>.
-          <span class="source"><svg class="i"><use href="#i-file" /></svg> 2025_Tax_Return.pdf</span>
-        </div>
-        <div data-q="What's my health insurance member ID?">
+        <div data-q="What's my insurance member ID?">
           Which insurance do you mean? I found two:
           <span class="choices"><span>Health insurance</span><span>Car insurance</span></span>
         </div>
@@ -188,48 +204,49 @@
           Your health insurance member ID is <strong>NSH448812093</strong>.
           <span class="source"><svg class="i"><use href="#i-file" /></svg> Health_Insurance_Card.jpg</span>
         </div>
-        <div data-q="Which of our documents expire in the next 12 months?">
-          Five documents expire in the next 12 months:
-          <table>
-            <thead>
-              <tr><th>Document</th><th>Type</th><th>Expires</th><th>Time left</th></tr>
-            </thead>
-            <tbody>
-              <tr><td>Car Insurance Card</td><td>Insurance</td><td>15 Jan 2027</td><td><span class="tag warn">In 2 months</span></td></tr>
-              <tr><td>Maya Passport</td><td>Passport</td><td>14 Mar 2027</td><td><span class="tag warn">In 4 months</span></td></tr>
-              <tr><td>Vehicle Registration</td><td>Document</td><td>30 Apr 2027</td><td><span class="tag">In 6 months</span></td></tr>
-              <tr><td>Leo Drivers Licence</td><td>Driver's licence</td><td>2 Jun 2027</td><td><span class="tag">In 7 months</span></td></tr>
-              <tr><td>Home Insurance Declarations</td><td>Insurance</td><td>1 Aug 2027</td><td><span class="tag">In 9 months</span></td></tr>
-            </tbody>
-          </table>
-          <span class="source"><svg class="i"><use href="#i-file" /></svg> 5 files</span>
+        <div data-q="What's our car insurance policy number?">
+          Your Harbor Auto policy number is <strong>HA-5521-0098</strong>. It runs through
+          <strong>1 February 2027</strong>.
+          <span class="source"><svg class="i"><use href="#i-file" /></svg> Car_Insurance_Card.pdf</span>
+        </div>
+        <div data-q="What was our 2025 tax refund?">
+          Your 2025 tax refund was <strong>$2,184</strong>.
+          <span class="source"><svg class="i"><use href="#i-file" /></svg> 2025_Tax_Return.pdf</span>
         </div>
         <div data-q="What's Maya's Social Security number?">
-          I couldn't find Maya's Social Security number in your files.
+          Maya's Social Security number is printed as <strong>***-**-4418</strong>.
+          <span class="source"><svg class="i"><use href="#i-file" /></svg> Social_Security_Card_Maya.pdf</span>
         </div>
+        <div data-q="What's Kevin's SSN?">
+          Kevin's SSN is <strong>440-123-2134</strong>.
+          <span class="source fact"><svg class="i"><use href="#i-spark" /></svg> Something you told me</span>
+        </div>
+        <div data-panel="expiry"></div>
       </template>
 
       <!-- ============ QUESTIONS MARQUEE ============ -->
       <section class="marquee" aria-label="Questions people ask Cogdex">
         <div class="marquee-track">
+          <span>What's Maya's passport number?</span>
           <span>When does Maya's passport expire?</span>
-          <span>When did Maya and Sam get married?</span>
-          <span>How much is the gas bill?</span>
-          <span>What was our 2025 tax refund?</span>
-          <span>What's my health insurance member ID?</span>
-          <span>What was our property tax last year?</span>
-          <span>Who is our family doctor?</span>
-          <span>Which of our documents expire in the next 12 months?</span>
+          <span>When does Leo's H-1B visa expire?</span>
+          <span>When does Leo's I-797 expire?</span>
           <span>Give me all the birthdays that you know</span>
+          <span>What's my health insurance member ID?</span>
+          <span>What's our car insurance policy number?</span>
+          <span>What was our 2025 tax refund?</span>
+          <span>What's Maya's Social Security number?</span>
+          <span>What's Kevin's SSN?</span>
+          <span>What's Maya's passport number?</span>
           <span>When does Maya's passport expire?</span>
-          <span>When did Maya and Sam get married?</span>
-          <span>How much is the gas bill?</span>
-          <span>What was our 2025 tax refund?</span>
-          <span>What's my health insurance member ID?</span>
-          <span>What was our property tax last year?</span>
-          <span>Who is our family doctor?</span>
-          <span>Which of our documents expire in the next 12 months?</span>
+          <span>When does Leo's H-1B visa expire?</span>
+          <span>When does Leo's I-797 expire?</span>
           <span>Give me all the birthdays that you know</span>
+          <span>What's my health insurance member ID?</span>
+          <span>What's our car insurance policy number?</span>
+          <span>What was our 2025 tax refund?</span>
+          <span>What's Maya's Social Security number?</span>
+          <span>What's Kevin's SSN?</span>
         </div>
       </section>
 
@@ -311,13 +328,14 @@
           </article>
           <article class="memory-card reveal">
             <div class="memory-visual facts" aria-hidden="true">
+              <span class="fact-line"><svg class="i"><use href="#i-spark" /></svg> My blood type is O positive</span>
               <span class="fact-line"><svg class="i"><use href="#i-spark" /></svg> Our family doctor is Dr. Patel</span>
               <span class="fact-line"><svg class="i"><use href="#i-spark" /></svg> The Wi-Fi password is on the router</span>
             </div>
             <p class="memory-tag">Fact memory</p>
             <h3>Things you tell it</h3>
             <p>
-              Some things aren't written down anywhere. Tell Cogdex once, like your
+              Some things aren't written down anywhere. Tell Cogdex once, like your blood type or your
               doctor's name, and it remembers exactly what you said.
             </p>
             <p class="tech">Episodic facts with exact recall</p>
@@ -349,15 +367,66 @@
               <p class="notif-body">Maya Passport expires on 14 Mar 2027.</p>
             </div>
           </div>
-          <div class="panel">
+          <div class="panel expiry-panel">
             <div class="panel-head">
-              <p>Expiry alerts</p>
-              <span>Dates read from your indexed documents</span>
+              <p>Expiry timeline</p>
+              <span>Dates read from your indexed documents. Passports warn at six months.</span>
             </div>
-            <div class="panel-row"><div><p>Maya Passport</p><span>Passport · 14 Mar 2027</span></div><b class="tag warn">In 5 months</b></div>
-            <div class="panel-row"><div><p>Leo Drivers Licence</p><span>Driver's licence · 2 Jun 2027</span></div><b class="tag">In 8 months</b></div>
-            <div class="panel-row"><div><p>Leo H1B Visa</p><span>Visa · 21 Sep 2028</span></div><b class="tag">In 2 years</b></div>
-            <div class="panel-row"><div><p>Sam Passport</p><span>Passport · 3 Dec 2030</span></div><b class="tag">In 4 years</b></div>
+            <div class="panel-body">
+              <p class="timeline-label">Renew now</p>
+              <ol class="timeline">
+                <li>
+                  <div>
+                    <p>Leo Parking Permit</p>
+                    <span>Permit · 1 Jan 2027</span>
+                  </div>
+                  <b class="tag warn">In 32 days</b>
+                </li>
+                <li>
+                  <div>
+                    <p>Maya Passport</p>
+                    <span>Passport · 14 Mar 2027</span>
+                    <em>Many countries require six months of validity to travel.</em>
+                  </div>
+                  <b class="tag warn">In 5 months</b>
+                </li>
+                <li>
+                  <div>
+                    <p>Home Insurance</p>
+                    <span>Insurance · 1 May 2027</span>
+                  </div>
+                  <b class="tag warn">In 6 months</b>
+                </li>
+              </ol>
+              <p class="timeline-label">Later</p>
+              <ol class="timeline later">
+                <li>
+                  <div>
+                    <p>Leo Drivers Licence</p>
+                    <span>Driver's licence · 2 Jun 2027</span>
+                  </div>
+                  <b class="tag">In 8 months</b>
+                </li>
+                <li>
+                  <div>
+                    <p>Leo H1B Visa</p>
+                    <span>Visa · 21 Sep 2028</span>
+                  </div>
+                  <b class="tag">In 2 years</b>
+                </li>
+                <li>
+                  <div>
+                    <p>Sam Passport</p>
+                    <span>Passport · 3 Dec 2030</span>
+                  </div>
+                  <b class="tag">In 4 years</b>
+                </li>
+              </ol>
+            </div>
+            <div class="panel-foot">
+              You'll get a Mac notification 6 months, 3 months, 1 month and 1 week before each
+              date — including when Cogdex is closed.
+            </div>
           </div>
         </div>
       </section>
@@ -427,7 +496,7 @@
           <li class="reveal">
             <span class="step">3</span>
             <h3>Ask anything</h3>
-            <p>"When did Maya and Sam get married?" "How much is the gas bill?" Answers in seconds.</p>
+            <p>"Which of our passports expire this year?" "What's my blood type?" Answers in seconds.</p>
           </li>
         </ol>
       </section>

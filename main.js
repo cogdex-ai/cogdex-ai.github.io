@@ -47,6 +47,8 @@ const chat = document.getElementById("chat");
 const composer = document.querySelector(".composer");
 const composerText = document.getElementById("composer-text");
 const scenes = [...document.getElementById("scenes").content.children];
+const expiryPop = document.getElementById("expiry-pop");
+const demoBell = document.getElementById("demo-bell");
 const PLACEHOLDER = composerText.textContent;
 const MAX_MESSAGES = 8;
 
@@ -66,7 +68,23 @@ function add(className, html) {
   return node;
 }
 
+async function showExpiryPanel() {
+  await whenWatched();
+  if (!expiryPop || !demoBell) return;
+  expiryPop.hidden = false;
+  demoBell.classList.add("open");
+  await sleep(6400);
+  expiryPop.hidden = true;
+  demoBell.classList.remove("open");
+  await sleep(500);
+}
+
 async function play(scene) {
+  if (scene.dataset.panel === "expiry") {
+    await showExpiryPanel();
+    return;
+  }
+
   const question = scene.dataset.q;
   await whenWatched();
 
