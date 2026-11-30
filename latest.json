@@ -1,0 +1,11 @@
+{
+  "version": "0.1.0",
+  "notes": "Name clarify and Memory answers, birthdays and expiry timeline, Report an issue, and desktop shortcuts.",
+  "pub_date": "2026-11-30T00:21:47Z",
+  "platforms": {
+    "darwin-aarch64": {
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUNC9oMTZidkJGV2dZeG1DNEV1akhZaHB4M3pweHFCaXl0ckNUYkc0Smdkd1hwV082VmNZNDFLZUpzbGU3YnFQeHVDQmNscFdnOCs1NEhSODdmdWVLanJibzBIVE5xbEFFPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk1OTk4MDg2CWZpbGU6Q29nZGV4LmFwcC50YXIuZ3oKcjBtTGUzMTBrTmRkd1BXOVBhRXhXampBS3NMTFdoN3FXbURyaFl6akJVdGR0SFl2bTNRZ3licndCb01iK3ZhY05mUDE3eHNXeHlNNWJJa3VNeDBzQ1E9PQo=",
+      "url": "https://github.com/cogdex-ai/cogdex-ai.github.io/releases/download/v0.1.0/Cogdex_0.1.0_aarch64.app.tar.gz"
+    }
+  }
+}
