@@ -1,21 +1,5 @@
-// Paste your beta signup form link here (for example a Tally form).
-const SIGNUP_URL = "https://tally.so/r/Zj0MXe";
-
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
-
-/* ---------- signup links ---------- */
-
-if (SIGNUP_URL) {
-  document.querySelectorAll("[data-signup]").forEach((link) => {
-    link.href = SIGNUP_URL;
-    link.target = "_blank";
-    link.rel = "noopener";
-  });
-} else {
-  document.querySelector("[data-signup-primary]").hidden = true;
-  document.querySelector(".signup-pending").hidden = false;
-}
 
 /* ---------- nav background once scrolled ---------- */
 
