@@ -113,7 +113,7 @@
               <div class="app-top" aria-hidden="true">
                 <span class="status"><span class="dot"></span> Private to this Mac · Ready</span>
                 <button class="bell" id="demo-bell" type="button" aria-label="Expiry timeline">
-                  <svg class="i"><use href="#i-bell" /></svg><b>3</b>
+                  <svg class="i"><use href="#i-bell" /></svg><b data-expiry-count>3</b>
                 </button>
               </div>
               <div class="expiry-pop" id="expiry-pop" hidden>
@@ -121,61 +121,61 @@
                   <p>Expiry timeline</p>
                   <span>Dates read from your indexed documents. Passports warn at six months.</span>
                 </div>
-                <div class="panel-body">
+                <div class="panel-body" data-expiry-board>
                   <p class="timeline-label">Renew now</p>
-                  <ol class="timeline">
-                    <li>
+                  <ol class="timeline" data-expiry-soon>
+                    <li data-expires="2027-01-15">
                       <div>
                         <p>Car Insurance Card</p>
                         <span>Insurance · 15 Jan 2027</span>
                       </div>
-                      <b class="tag warn">In 2 months</b>
+                      <b class="tag warn"></b>
                     </li>
-                    <li>
+                    <li data-expires="2027-03-14">
                       <div>
                         <p>Maya Passport</p>
                         <span>Passport · 14 Mar 2027</span>
                         <em>Many countries require six months of validity to travel.</em>
                       </div>
-                      <b class="tag warn">In 3 months</b>
+                      <b class="tag warn"></b>
                     </li>
-                    <li>
+                    <li data-expires="2027-04-30">
                       <div>
                         <p>Vehicle Registration</p>
                         <span>Registration · 30 Apr 2027</span>
                       </div>
-                      <b class="tag warn">In 5 months</b>
+                      <b class="tag warn"></b>
                     </li>
-                  </ol>
-                  <p class="timeline-label">Later</p>
-                  <ol class="timeline later">
-                    <li>
+                    <li data-expires="2027-06-02">
                       <div>
                         <p>Leo Drivers Licence</p>
                         <span>Driver's licence · 2 Jun 2027</span>
                       </div>
-                      <b class="tag">In 6 months</b>
+                      <b class="tag warn"></b>
                     </li>
-                    <li>
+                  </ol>
+                  <p class="timeline-label">Later</p>
+                  <ol class="timeline later" data-expiry-later>
+                    <li data-expires="2027-08-01">
                       <div>
                         <p>Home Insurance</p>
                         <span>Insurance · 1 Aug 2027</span>
                       </div>
-                      <b class="tag">In 8 months</b>
+                      <b class="tag"></b>
                     </li>
-                    <li>
+                    <li data-expires="2028-10-14">
                       <div>
                         <p>Leo H1B Visa</p>
                         <span>Visa · 14 Oct 2028</span>
                       </div>
-                      <b class="tag">In 23 months</b>
+                      <b class="tag"></b>
                     </li>
-                    <li>
+                    <li data-expires="2030-05-17">
                       <div>
                         <p>Sam Passport</p>
                         <span>Passport · 17 May 2030</span>
                       </div>
-                      <b class="tag">In 3 years</b>
+                      <b class="tag"></b>
                     </li>
                   </ol>
                 </div>
@@ -188,7 +188,7 @@
                 <div class="msg user">What's Maya's passport number?</div>
                 <div class="msg bot">
                   Maya's passport number is <strong>A47291836</strong>.
-                  <span class="source"><svg class="i"><use href="#i-file" /></svg> Passport_Maya.pdf</span>
+                  <span class="source"><svg class="i"><use href="#i-file" /></svg> Maya_Passport.pdf</span>
                 </div>
               </div>
               <div class="composer" aria-hidden="true">
@@ -204,19 +204,15 @@
       <template id="scenes">
         <div data-q="What's Maya's passport number?">
           Maya's passport number is <strong>A47291836</strong>.
-          <span class="source"><svg class="i"><use href="#i-file" /></svg> Passport_Maya.pdf</span>
+          <span class="source"><svg class="i"><use href="#i-file" /></svg> Maya_Passport.pdf</span>
         </div>
         <div data-q="When does Maya's passport expire?">
-          Maya's passport expires on <strong>14 March 2027</strong>, about 3 months from now.
-          <span class="source"><svg class="i"><use href="#i-file" /></svg> Passport_Maya.pdf</span>
+          Maya's passport expires on <strong>14 March 2027</strong><span data-relative="2027-03-14"></span>.
+          <span class="source"><svg class="i"><use href="#i-file" /></svg> Maya_Passport.pdf</span>
         </div>
         <div data-q="When does Leo's H-1B visa expire?">
-          Leo's H-1B visa is valid until <strong>30 September 2028</strong>.
-          <span class="source"><svg class="i"><use href="#i-file" /></svg> H1B_Visa_Leo.pdf</span>
-        </div>
-        <div data-q="When does Leo's I-797 expire?">
-          Leo's I-797 approval notice is valid until <strong>30 September 2028</strong>.
-          <span class="source"><svg class="i"><use href="#i-file" /></svg> I-797_Leo.pdf</span>
+          Leo's H-1B visa is valid until <strong>14 October 2028</strong>.
+          <span class="source"><svg class="i"><use href="#i-file" /></svg> Leo_H1B_Visa.pdf</span>
         </div>
         <div data-q="Give me all the birthdays that you know">
           Three dates of birth:
@@ -240,7 +236,7 @@
         </div>
         <div data-q="What's our car insurance policy number?">
           Your Harbor Auto policy number is <strong>HA-5521-0098</strong>. It runs through
-          <strong>1 February 2027</strong>.
+          <strong>15 January 2027</strong>.
           <span class="source"><svg class="i"><use href="#i-file" /></svg> Car_Insurance_Card.pdf</span>
         </div>
         <div data-q="What was our 2025 tax refund?">
@@ -248,12 +244,7 @@
           <span class="source"><svg class="i"><use href="#i-file" /></svg> 2025_Tax_Return.pdf</span>
         </div>
         <div data-q="What's Maya's Social Security number?">
-          Maya's Social Security number is printed as <strong>***-**-4418</strong>.
-          <span class="source"><svg class="i"><use href="#i-file" /></svg> Social_Security_Card_Maya.pdf</span>
-        </div>
-        <div data-q="What's Kevin's SSN?">
-          Kevin's SSN is <strong>440-123-2134</strong>.
-          <span class="source fact"><svg class="i"><use href="#i-spark" /></svg> Something you told me</span>
+          I couldn't find that in your indexed documents.
         </div>
         <div data-panel="expiry"></div>
       </template>
@@ -264,23 +255,19 @@
           <span>What's Maya's passport number?</span>
           <span>When does Maya's passport expire?</span>
           <span>When does Leo's H-1B visa expire?</span>
-          <span>When does Leo's I-797 expire?</span>
           <span>Give me all the birthdays that you know</span>
           <span>What's my health insurance member ID?</span>
           <span>What's our car insurance policy number?</span>
           <span>What was our 2025 tax refund?</span>
           <span>What's Maya's Social Security number?</span>
-          <span>What's Kevin's SSN?</span>
           <span>What's Maya's passport number?</span>
           <span>When does Maya's passport expire?</span>
           <span>When does Leo's H-1B visa expire?</span>
-          <span>When does Leo's I-797 expire?</span>
           <span>Give me all the birthdays that you know</span>
           <span>What's my health insurance member ID?</span>
           <span>What's our car insurance policy number?</span>
           <span>What was our 2025 tax refund?</span>
           <span>What's Maya's Social Security number?</span>
-          <span>What's Kevin's SSN?</span>
         </div>
       </section>
 
@@ -327,8 +314,8 @@
             <span class="card-icon"><svg class="i"><use href="#i-file" /></svg></span>
             <h3>Shows its source</h3>
             <p>
-              Every answer names the file it came from, so you can check it. If the answer isn't in
-              your files, it says so rather than making one up.
+              An answer from your documents names the file it came from, so you can check it. If
+              the answer isn't in your files, it says so rather than making one up.
             </p>
           </article>
         </div>
@@ -347,16 +334,16 @@
         <div class="memory">
           <article class="memory-card reveal">
             <div class="memory-visual docs" aria-hidden="true">
-              <span class="doc d1"><svg class="i"><use href="#i-file" /></svg> Passport_Maya.pdf</span>
+              <span class="doc d1"><svg class="i"><use href="#i-file" /></svg> Maya_Passport.pdf</span>
               <span class="doc d2"><svg class="i"><use href="#i-file" /></svg> 2025_Tax_Return.pdf</span>
               <span class="doc d3"><svg class="i"><use href="#i-file" /></svg> Insurance_Card.jpg</span>
             </div>
             <p class="memory-tag">Document memory</p>
             <h3>Everything you've filed</h3>
             <p>
-              Drop documents, PDFs and photos into your Cogdex folder. Cogdex reads every page and,
-              when you ask a question, finds the passage that answers it, even if you use different
-              words than the document does.
+              Drop documents, PDFs and photos into your Cogdex folder. Cogdex reads the files it can
+              open and, when you ask a question, finds the passage that answers it, even if you use
+              different words than the document does.
             </p>
             <p class="tech">Semantic search over on-device embeddings</p>
           </article>
@@ -381,7 +368,7 @@
       <section class="section alerts">
         <div class="alerts-copy reveal">
           <p class="kicker">Expiry alerts</p>
-          <h2>Never miss a renewal again.</h2>
+          <h2>See what expires next.</h2>
           <p class="section-lede">
             Cogdex spots the expiry dates in your passports, visas and licences and reminds you well
             ahead of time: six months, three months, one month and one week before each date.
@@ -406,61 +393,61 @@
               <p>Expiry timeline</p>
               <span>Dates read from your indexed documents. Passports warn at six months.</span>
             </div>
-            <div class="panel-body">
+                <div class="panel-body" data-expiry-board>
               <p class="timeline-label">Renew now</p>
-              <ol class="timeline">
-                <li>
+              <ol class="timeline" data-expiry-soon>
+                <li data-expires="2027-01-15">
                   <div>
                     <p>Car Insurance Card</p>
                     <span>Insurance · 15 Jan 2027</span>
                   </div>
-                  <b class="tag warn">In 2 months</b>
+                  <b class="tag warn"></b>
                 </li>
-                <li>
+                <li data-expires="2027-03-14">
                   <div>
                     <p>Maya Passport</p>
                     <span>Passport · 14 Mar 2027</span>
                     <em>Many countries require six months of validity to travel.</em>
                   </div>
-                  <b class="tag warn">In 3 months</b>
+                  <b class="tag warn"></b>
                 </li>
-                <li>
+                <li data-expires="2027-04-30">
                   <div>
                     <p>Vehicle Registration</p>
                     <span>Registration · 30 Apr 2027</span>
                   </div>
-                  <b class="tag warn">In 5 months</b>
+                  <b class="tag warn"></b>
                 </li>
-              </ol>
-              <p class="timeline-label">Later</p>
-              <ol class="timeline later">
-                <li>
+                <li data-expires="2027-06-02">
                   <div>
                     <p>Leo Drivers Licence</p>
                     <span>Driver's licence · 2 Jun 2027</span>
                   </div>
-                  <b class="tag">In 6 months</b>
+                  <b class="tag warn"></b>
                 </li>
-                <li>
+              </ol>
+              <p class="timeline-label">Later</p>
+              <ol class="timeline later" data-expiry-later>
+                <li data-expires="2027-08-01">
                   <div>
                     <p>Home Insurance</p>
                     <span>Insurance · 1 Aug 2027</span>
                   </div>
-                  <b class="tag">In 8 months</b>
+                  <b class="tag"></b>
                 </li>
-                <li>
+                <li data-expires="2028-10-14">
                   <div>
                     <p>Leo H1B Visa</p>
                     <span>Visa · 14 Oct 2028</span>
                   </div>
-                  <b class="tag">In 23 months</b>
+                  <b class="tag"></b>
                 </li>
-                <li>
+                <li data-expires="2030-05-17">
                   <div>
                     <p>Sam Passport</p>
                     <span>Passport · 17 May 2030</span>
                   </div>
-                  <b class="tag">In 3 years</b>
+                  <b class="tag"></b>
                 </li>
               </ol>
             </div>
@@ -537,7 +524,7 @@
           <li class="reveal">
             <span class="step">3</span>
             <h3>Ask anything</h3>
-            <p>"Which of our passports expire this year?" "What's my blood type?" Answers in seconds.</p>
+            <p>"Which of our passports expire this year?" "What's my blood type?"</p>
           </li>
         </ol>
       </section>
@@ -558,6 +545,15 @@
             </p>
           </details>
           <details>
+            <summary>What files can it read?</summary>
+            <p>
+              PDF, Word, RTF, OpenDocument, text, Markdown, and images including HEIC. A
+              password-locked PDF, a damaged file, a file with no readable text, and types such as
+              Excel are listed under Memory &amp; Index → Files in Couldn’t read. For a locked PDF,
+              add an unlocked copy.
+            </p>
+          </details>
+          <details>
             <summary>Which Macs does it run on?</summary>
             <p>
               Macs with Apple silicon (M1 or newer) running macOS 12 or later, with 8 GB of memory and
@@ -567,10 +563,10 @@
           <details>
             <summary>Can it get things wrong?</summary>
             <p>
-              It can, as any AI can. That's why every answer shows the file it came from, ID numbers
+              It can, as any AI can. That's why an answer from your documents shows the file it came from, ID numbers
               are shown next to the line of the document they were read from, dates are calculated
-              exactly rather than guessed, and Cogdex says "I don't know" when the answer isn't in your
-              files. Check anything important against the original document.
+              exactly rather than guessed, and Cogdex says it couldn't find the answer when it isn't
+              in your files. Check anything important against the original document.
             </p>
           </details>
           <details>
@@ -626,7 +622,7 @@
           <span>Cogdex</span>
         </a>
         <p>Index your mind. Offline.</p>
-        <p class="muted">© 2026 Cogdex · <a href="./terms.html">Terms</a> · This website has no trackers, cookies or analytics.</p>
+        <p class="muted">© 2026 Cogdex · <a href="./terms.html">Terms</a> · <a href="https://github.com/InferenceCraft-AI/cogdex">Source</a> · <a href="https://github.com/InferenceCraft-AI/cogdex/security/advisories/new">Security</a> · This website has no trackers, cookies or analytics.</p>
       </div>
     </footer>
   </body>

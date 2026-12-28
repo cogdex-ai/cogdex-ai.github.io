@@ -1,6 +1,82 @@
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
+function startOfDay(date) {
+  return new Date(date.getFullYear(), date.getMonth(), date.getDate());
+}
+
+function daysUntil(iso) {
+  const [year, month, day] = iso.split("-").map(Number);
+  const target = new Date(year, month - 1, day);
+  return Math.round((target - startOfDay(new Date())) / 86400000);
+}
+
+function relativeLabel(iso) {
+  const days = daysUntil(iso);
+  if (days < 0) return "Expired";
+  if (days === 0) return "Today";
+  if (days === 1) return "Tomorrow";
+  if (days < 14) return `In ${days} days`;
+  if (days < 45) {
+    const weeks = Math.max(1, Math.round(days / 7));
+    return weeks === 1 ? "In 1 week" : `In ${weeks} weeks`;
+  }
+  const months = Math.max(1, Math.round(days / 30.44));
+  if (months < 24) return months === 1 ? "In 1 month" : `In ${months} months`;
+  const years = Math.max(1, Math.round(days / 365.25));
+  return years === 1 ? "In 1 year" : `In ${years} years`;
+}
+
+function aboutFromNow(iso) {
+  const days = daysUntil(iso);
+  if (days < 0) return "";
+  if (days < 14) return `, ${relativeLabel(iso).toLowerCase()}`;
+  if (days < 45) return `, about ${Math.max(1, Math.round(days / 7))} weeks from now`;
+  const months = Math.max(1, Math.round(days / 30.44));
+  if (months < 24) return months === 1 ? ", about 1 month from now" : `, about ${months} months from now`;
+  const years = Math.max(1, Math.round(days / 365.25));
+  return years === 1 ? ", about 1 year from now" : `, about ${years} years from now`;
+}
+
+function refreshExpiryBoards() {
+  const soonLimit = 183;
+  document.querySelectorAll("[data-expiry-board]").forEach((board) => {
+    const soon = board.querySelector("[data-expiry-soon]");
+    const later = board.querySelector("[data-expiry-later]");
+    if (!soon || !later) return;
+    const items = [...board.querySelectorAll("li[data-expires]")].sort(
+      (a, b) => a.dataset.expires.localeCompare(b.dataset.expires),
+    );
+    let soonCount = 0;
+    items.forEach((item) => {
+      const days = daysUntil(item.dataset.expires);
+      const tag = item.querySelector(".tag");
+      if (tag) {
+        tag.textContent = relativeLabel(item.dataset.expires);
+        tag.classList.toggle("warn", days >= 0 && days <= soonLimit);
+      }
+      if (days <= soonLimit) {
+        soon.append(item);
+        if (days >= 0) soonCount += 1;
+      } else {
+        later.append(item);
+      }
+    });
+    const count = document.querySelector("[data-expiry-count]");
+    if (count) count.textContent = String(soonCount);
+  });
+  fillRelative(document);
+  document.querySelectorAll("template").forEach((template) => fillRelative(template.content));
+}
+
+function fillRelative(root) {
+  root.querySelectorAll("[data-relative]").forEach((node) => {
+    node.textContent = aboutFromNow(node.dataset.relative);
+  });
+}
+
+refreshExpiryBoards();
+
 /* ---------- nav background once scrolled ---------- */
 
 const nav = document.querySelector(".nav");
@@ -97,6 +173,7 @@ async function play(scene) {
   await sleep(900 + Math.random() * 500);
   thinking.remove();
   add("bot", scene.innerHTML);
+  fillRelative(chat.lastElementChild);
 
   await sleep(scene.querySelector("table") ? 5200 : 3400);
 }
