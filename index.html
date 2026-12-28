@@ -15,7 +15,7 @@
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Cogdex" />
     <meta property="og:url" content="https://cogdex.app/" />
-    <meta property="og:title" content="Stop searching your paperwork. Just ask." />
+    <meta property="og:title" content="Cogdex. Index your mind. Offline." />
     <meta
       property="og:description"
       content="A free, open-source Mac app that finds answers in your own documents. Your files are not uploaded."
@@ -23,7 +23,7 @@
     <meta property="og:image" content="https://cogdex.app/og.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="627" />
-    <meta property="og:image:alt" content="Stop searching your paperwork. Just ask." />
+    <meta property="og:image:alt" content="Cogdex. Index your mind. Offline." />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:image" content="https://cogdex.app/og.png" />
 
@@ -42,8 +42,8 @@
         <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z" /><path d="M19 17l.7 1.8 1.8.7-1.8.7L19 22l-.7-1.8-1.8-.7 1.8-.7z" /></symbol>
         <symbol id="i-wifi-off" viewBox="0 0 24 24"><path d="M2 2l20 20M8.5 16.5a5 5 0 0 1 7 0M5 12.9a10 10 0 0 1 5.2-2.8M19 12.9a10 10 0 0 0-2.4-1.7M2 8.8a15 15 0 0 1 4.2-2.6M22 8.8A15 15 0 0 0 11 5M12 20h.01" /></symbol>
         <symbol id="i-user-off" viewBox="0 0 24 24"><circle cx="10" cy="8" r="4" /><path d="M3 21a7 7 0 0 1 11-5.7M16 16l5 5M21 16l-5 5" /></symbol>
-        <symbol id="i-eye-off" viewBox="0 0 24 24"><path d="M3 3l18 18M10.6 5.1A10 10 0 0 1 12 5c6 0 10 7 10 7a17 17 0 0 1-3.2 3.9M6.6 6.6A17 17 0 0 0 2 12s4 7 10 7a9.7 9.7 0 0 0 5.4-1.6M9.9 9.9a3 3 0 0 0 4.2 4.2" /></symbol>
         <symbol id="i-cpu" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2" /><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4M10 10h4v4h-4z" /></symbol>
+        <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12l5 5L20 7" /></symbol>
         <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7-10-7-10-7z" /><circle cx="12" cy="12" r="3" /></symbol>
         <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6" /></symbol>
         <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" /></symbol>
@@ -72,21 +72,20 @@
         <div class="hero-glow" aria-hidden="true"></div>
         <div class="hero-grid" aria-hidden="true"></div>
 
-        <p class="eyebrow reveal"><span class="dot"></span> Free and open source, for Mac</p>
-        <h1 class="reveal">Stop searching your paperwork. <span class="gradient">Just ask.</span></h1>
+        <h1 class="reveal">Index your mind.<br /><span class="gradient">Offline.</span></h1>
+        <p class="subhead reveal">Ask your paperwork anything you'd otherwise have to dig for.</p>
         <p class="lede reveal">
-          When does the passport expire? What's the insurance policy number? Cogdex reads the
-          documents you give it and finds the answer, with the file it came from.
-          <strong>It all happens on your Mac.</strong>
+          Passports, insurance cards, medical and tax papers: Cogdex finds the answer and shows you
+          which file it came from. <strong>Your files never leave your Mac.</strong>
         </p>
         <div class="hero-actions reveal">
           <a class="btn" href="./install.html">Download for Mac <svg class="i"><use href="#i-arrow" /></svg></a>
-          <a class="btn btn-ghost" href="https://github.com/InferenceCraft-AI/cogdex">See the code on GitHub</a>
+          <a class="btn btn-ghost" href="https://github.com/InferenceCraft-AI/cogdex">Open source on GitHub</a>
         </div>
         <ul class="hero-proof reveal" aria-label="Privacy promises">
+          <li><svg class="i"><use href="#i-check" /></svg> Free</li>
           <li><svg class="i"><use href="#i-wifi-off" /></svg> Works offline after setup</li>
           <li><svg class="i"><use href="#i-user-off" /></svg> No account</li>
-          <li><svg class="i"><use href="#i-eye-off" /></svg> Files never uploaded</li>
         </ul>
 
         <figure class="shot-figure reveal">
@@ -96,7 +95,9 @@
               <span class="app-title">Cogdex</span>
             </div>
             <picture>
+              <source media="(max-width: 760px) and (prefers-color-scheme: light)" srcset="./assets/app-answer-light.webp" width="912" height="336" />
               <source media="(max-width: 760px)" srcset="./assets/app-answer.webp" width="912" height="336" />
+              <source media="(prefers-color-scheme: light)" srcset="./assets/app-ask-light.webp" />
               <img
                 class="shot"
                 src="./assets/app-ask.webp"
@@ -235,14 +236,25 @@
           </ul>
         </div>
         <div class="alerts-visual reveal">
-          <img
-            class="shot shot-card"
-            src="./assets/app-expiry.webp"
-            width="1036"
-            height="628"
-            loading="lazy"
-            alt="A list of expiry dates in Cogdex: car insurance in 18 days, Maya's passport in 2 months, vehicle registration in 4 months, Leo's driver's licence in 5 months."
-          />
+          <div class="notif" aria-hidden="true">
+            <img src="./assets/cogdex-mark.png" alt="" />
+            <div>
+              <p class="notif-app">Cogdex <span>now</span></p>
+              <p class="notif-title">Car Insurance Card expires in 18 days</p>
+              <p class="notif-body">Expiry date: 15 January 2027. Plan the renewal now.</p>
+            </div>
+          </div>
+          <picture>
+            <source media="(prefers-color-scheme: light)" srcset="./assets/app-expiry-light.webp" />
+            <img
+              class="shot shot-card"
+              src="./assets/app-expiry.webp"
+              width="1036"
+              height="628"
+              loading="lazy"
+              alt="A list of expiry dates in Cogdex: car insurance in 18 days, Maya's passport in 2 months, vehicle registration in 4 months, Leo's driver's licence in 5 months."
+            />
+          </picture>
         </div>
       </section>
 
@@ -386,8 +398,7 @@
         <img class="beta-mark" src="./assets/cogdex-mark.png" alt="" />
         <h2>Download Cogdex</h2>
         <p>
-          Free and open source. The download page explains the one-time security step macOS asks for,
-          because the app is not yet signed with an Apple developer certificate.
+          Free and open source. Your documents stay on your Mac.
         </p>
         <a class="btn" href="./install.html">Download for Mac <svg class="i"><use href="#i-arrow" /></svg></a>
         <ul class="requirements">
@@ -404,7 +415,7 @@
           <img class="brand-mark" src="./assets/cogdex-mark.png" alt="" />
           <span>Cogdex</span>
         </a>
-        <p>Private answers from your own documents.</p>
+        <p>Index your mind. Offline.</p>
         <p class="muted">© 2026 Cogdex · <a href="./terms.html">Terms</a> · <a href="https://github.com/InferenceCraft-AI/cogdex">Source</a> · <a href="https://github.com/InferenceCraft-AI/cogdex/security/advisories/new">Security</a> · This website has no trackers, cookies or analytics.</p>
       </div>
     </footer>
