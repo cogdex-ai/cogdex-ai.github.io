@@ -1,10 +1,10 @@
 {
   "version": "0.1.2",
-  "notes": "New PDF engine; Cogdex is now open source",
-  "pub_date": "2026-12-27T22:02:57Z",
+  "notes": "New PDF engine, Cogdex is now open source, and it tells you when a file could not be read and why.",
+  "pub_date": "2026-12-27T23:58:12Z",
   "platforms": {
     "darwin-aarch64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUNC9oMTZidkJGV2xRQVBxN1Ntdkp2WHBXNFdHOStmdTBQQU50V25ZWUlsdmNQMDdOdFZ3OHRMWWlpcFBQSUYyaFd4ZU81UjBuZDVONHI5Z2pHS0RiL1o0SnJzMThtVmdJPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4NDA4OTc3CWZpbGU6Q29nZGV4LmFwcC50YXIuZ3oKdGJEdTV3N2t3SGY0NEY4WUQ3RFVtNHZSOHFNekxEejVJSEZzaTVhaTZIQUtDVEIvSUJUM2RHQldmdnBvYndHV0FxQ2Fzd3NnS2NzSTZHQ3RXUmxJQ1E9PQo=",
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUNC9oMTZidkJGV21PYkNFZ3FRNkMwRWFxSjFsSHpEZDZkcE9SbDlBRjFRNTFtMUR5VUx0bUpwMzlpS2ZYQUpqZFJOaVN6NlpwMHkzYk5JeExEQnVaTjRMYmdyTnB0OVEwPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4NDE1ODkxCWZpbGU6Q29nZGV4LmFwcC50YXIuZ3oKL1llQ25NNWU4cjBCRWdsOEpSMmlFUS8xR25HTXdoOEE4NWlyTG1qWW8wN3RBb0EzYW9abGI5c3dHbk9pY0Y0ZXB4YmFDd1JhK2lLL0h6dVFJRWI5RFE9PQo=",
       "url": "https://github.com/cogdex-ai/cogdex-ai.github.io/releases/download/v0.1.2/Cogdex_0.1.2_aarch64.app.tar.gz"
     }
   }
