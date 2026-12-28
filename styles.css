@@ -1053,6 +1053,11 @@ h3 {
   overflow-y: auto;
 }
 
+.alerts .panel-body {
+  max-height: none;
+  overflow: visible;
+}
+
 .expiry-pop .panel-body {
   max-height: 260px;
 }
