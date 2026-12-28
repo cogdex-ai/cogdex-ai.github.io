@@ -1,10 +1,10 @@
 {
   "version": "0.1.2",
-  "notes": "New PDF engine, Cogdex is now open source, and it tells you when a file could not be read and why.",
-  "pub_date": "2026-12-27T23:58:12Z",
+  "notes": "Reads Form 1040 totals so a tax return amount can be answered.",
+  "pub_date": "2026-12-28T00:26:04Z",
   "platforms": {
     "darwin-aarch64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUNC9oMTZidkJGV21PYkNFZ3FRNkMwRWFxSjFsSHpEZDZkcE9SbDlBRjFRNTFtMUR5VUx0bUpwMzlpS2ZYQUpqZFJOaVN6NlpwMHkzYk5JeExEQnVaTjRMYmdyTnB0OVEwPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4NDE1ODkxCWZpbGU6Q29nZGV4LmFwcC50YXIuZ3oKL1llQ25NNWU4cjBCRWdsOEpSMmlFUS8xR25HTXdoOEE4NWlyTG1qWW8wN3RBb0EzYW9abGI5c3dHbk9pY0Y0ZXB4YmFDd1JhK2lLL0h6dVFJRWI5RFE9PQo=",
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUNC9oMTZidkJGV2xjR0JLOXJEam01dmYzcTN5YVRUUU1VY1prWHB0SnFPTmozVk55T2xqSmdHUi9OeEJ5ak9NQXd4RHYvS2dFRkhZOHRZNlgzYzhhZ0ZaQWJvK3lPL0FZPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4NDE3NTU2CWZpbGU6Q29nZGV4LmFwcC50YXIuZ3oKL0gyVDdZYVJzMFZSL0NPN21sOWNYTTlNcWljTnBDcGc1LzQ4SWJLVXR4VURML1JEdDh5N1RjS041dmdDNVdsMUNwMXpaNW5lNFNhRXUzNmxlU0phRFE9PQo=",
       "url": "https://github.com/cogdex-ai/cogdex-ai.github.io/releases/download/v0.1.2/Cogdex_0.1.2_aarch64.app.tar.gz"
     }
   }
