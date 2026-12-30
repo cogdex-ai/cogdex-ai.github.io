@@ -70,7 +70,7 @@ footer{margin-top:64px;border-top:1px solid var(--line);padding:24px 0 36px;font
   .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center;text-align:left;padding:72px 0 24px}
   .split h1{font-size:clamp(42px,5.6vw,64px)}
   .split .sub{margin-left:0;font-size:18px}
-  .split .window{display:block;margin:0 0 0 auto;max-width:450px}
+  .split .window{display:block;margin:0 0 0 auto;max-width:520px}
   .split .windownote{display:block}
   .split .demo,.split .demo + .note{display:none}
 }
