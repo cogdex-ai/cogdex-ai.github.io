@@ -127,3 +127,8 @@ footer{margin-top:64px;border-top:1px solid var(--line);padding:24px 0 36px;font
   nav{background:#c9c9c9;border-bottom-color:#b9b9b9}
   nav a.link{color:#2f3531}
 }
+
+/* larger logo and name in the top bar */
+nav .wrap{height:68px}
+.brand{font-size:21px;font-weight:700;gap:10px;letter-spacing:-.015em}
+.brand img{width:36px;height:36px;border-radius:9px}
