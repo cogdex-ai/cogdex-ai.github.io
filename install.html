@@ -10,84 +10,71 @@
     />
     <link rel="canonical" href="https://cogdex.app/install.html" />
     <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
-    <meta name="theme-color" content="#0c0c0d" />
+    <meta name="theme-color" content="#0c0c0d" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#f6f7f5" media="(prefers-color-scheme: light)" />
     <link rel="stylesheet" href="./styles.css" />
   </head>
-  <body>
-    <header class="nav scrolled">
-      <div class="nav-inner">
-        <a class="brand" href="./" aria-label="Cogdex home">
-          <img class="brand-mark" src="./assets/cogdex-mark.png" alt="" />
-          <span>Cogdex</span>
-        </a>
-        <a class="btn btn-small" href="#download">Download for Mac</a>
-      </div>
-    </header>
+<body>
+<nav aria-label="Main"><div class="wrap">
+  <a class="brand" href="./"><img src="./assets/cogdex-mark.png" alt="">Cogdex<span class="meaning">Cognitive Indexer</span></a>
+  <a class="link" href="./#what">What it does</a>
+  <a class="link" href="./#install">Install</a>
+  <a class="link" href="./#faq">FAQ</a>
+  <a class="btn small" href="#download">Download</a>
+</div></nav>
 
-    <main id="top">
-      <section class="section" style="padding-top: 72px">
-        <div class="section-head">
-          <p class="kicker">Mac</p>
-          <h2>Install Cogdex on your Mac</h2>
-          <p class="section-lede">
-            One app. Your documents are not uploaded. First launch needs the internet once to
-            download the private engine (a few gigabytes). After that Cogdex stays offline. It only
-            connects if you check for updates in Settings, and that check sends nothing of yours.
-          </p>
-        </div>
+<main id="top" class="wrap page">
+  <header>
+    <p class="kicker">Mac</p>
+    <h1>Install Cogdex on your Mac</h1>
+    <p class="lede">One app. Your documents are not uploaded. First launch needs the internet once to
+            download the private engine (about 2 GB). After that Cogdex stays offline. It only
+            connects if you check for updates in Settings, and that check sends nothing of yours.</p>
+  </header>
 
-        <ol class="steps" id="download">
-          <li>
-            <span class="step">1</span>
+  <div class="grid" id="download">
+      <div class="card">
+            <span class="num">1</span>
             <h3>Download</h3>
             <p>Apple silicon only (M1 or newer), macOS 12 or later, 8 GB of memory.</p>
-            <p style="margin-top: 16px">
+            <p class="cta">
               <a
                 class="btn"
                 href="https://github.com/cogdex-ai/cogdex-ai.github.io/releases/download/v0.1.2/Cogdex_0.1.2_aarch64.dmg"
                 >Download Cogdex.dmg</a
               >
             </p>
-            <p style="margin-top: 12px; font-size: 14px">
-              By downloading you agree to the <a href="./terms.html" style="text-decoration: underline">Terms of Use</a>.
+            <p class="note">
+              By downloading you agree to the <a href="./terms.html">Terms of Use</a>.
               Cogdex asks you to accept them again the first time it opens.
             </p>
-          </li>
-          <li>
-            <span class="step">2</span>
+      </div>
+      <div class="card">
+            <span class="num">2</span>
             <h3>Drag to Applications</h3>
             <p>Open the disk image and drag Cogdex into the Applications folder.</p>
-          </li>
-          <li>
-            <span class="step">3</span>
+      </div>
+      <div class="card">
+            <span class="num">3</span>
             <h3>Open Cogdex</h3>
             <p>
               Double-click Cogdex in Applications. The first time, macOS asks if you want to open
               an app downloaded from the internet. Click <strong>Open</strong>.
             </p>
-          </li>
-        </ol>
-      </section>
+      </div>
+  </div>
 
-      <section class="section">
-        <div class="section-head">
-          <p class="kicker">Then</p>
-          <h2>Keep Cogdex open until setup finishes</h2>
-          <p class="section-lede">
-            The first time it opens, Cogdex downloads its private AI, about 2 GB. Keep the Mac
+  <section>
+    <h2>Keep Cogdex open until setup finishes</h2>
+    <p class="lede">The first time it opens, Cogdex downloads its private AI, about 2 GB. Keep the Mac
             awake and online. macOS may ask to let Cogdex read your Documents folder;
             allow it so the app can watch Cogdex_Sync. When every step says Ready, drop files
-            into your Cogdex folder and ask a question.
-          </p>
-        </div>
-      </section>
+            into your Cogdex folder and ask a question.</p>
+  </section>
 
-      <section class="section">
-        <div class="section-head">
-          <p class="kicker">Your data</p>
-          <h2>Where Cogdex keeps things</h2>
-        </div>
-        <div class="prose">
+  <section>
+    <h2>Where Cogdex keeps things</h2>
+    <div class="prose">
           <p>
             Everything stays on your Mac. Cogdex keeps the text it reads from your documents,
             your questions and your saved details in a database in your Library folder.
@@ -99,14 +86,11 @@
             holds a copy too. Anyone who can sign in to your Mac account can read it.
           </p>
         </div>
-      </section>
+  </section>
 
-      <section class="section" id="uninstall" style="padding-bottom: 96px">
-        <div class="section-head">
-          <p class="kicker">Uninstall</p>
-          <h2>Remove Cogdex completely</h2>
-        </div>
-        <div class="prose">
+  <section id="uninstall">
+    <h2>Remove Cogdex completely</h2>
+    <div class="prose">
           <ol>
             <li>
               In Cogdex, open <strong>Settings</strong>, choose <strong>Save a copy</strong> if you want your
@@ -129,18 +113,9 @@
             <li>Empty the Trash. Your Cogdex folder of documents is yours to keep or delete.</li>
           </ol>
         </div>
-      </section>
-    </main>
+  </section>
+</main>
 
-    <footer class="footer">
-      <div class="footer-inner">
-        <a class="brand" href="./">
-          <img class="brand-mark" src="./assets/cogdex-mark.png" alt="" />
-          <span>Cogdex</span>
-        </a>
-        <p>Index your mind. Offline.</p>
-        <p class="muted">© 2026 Cogdex · <a href="./terms.html">Terms</a> · <a href="https://github.com/InferenceCraft-AI/cogdex">Source</a> · <a href="https://github.com/InferenceCraft-AI/cogdex/security/advisories/new">Security</a> · This website has no trackers, cookies or analytics.</p>
-      </div>
-    </footer>
-  </body>
+<footer><div class="wrap">Cogdex is short for Cognitive Indexer.<br>© 2026 Cogdex · <a href="./terms.html">Terms</a> · <a href="https://github.com/InferenceCraft-AI/cogdex">Source</a> · <a href="https://github.com/InferenceCraft-AI/cogdex/security/advisories/new">Security</a> · This website has no trackers, cookies or analytics.</div></footer>
+</body>
 </html>

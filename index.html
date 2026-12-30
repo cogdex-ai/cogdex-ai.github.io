@@ -3,14 +3,15 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Cogdex: ask questions about your own paperwork, privately on your Mac</title>
+    <title>Cogdex: ask your documents, privately on your Mac</title>
     <meta
       name="description"
-      content="Cogdex is a free, open-source Mac app that finds answers in your passports, insurance, medical and tax papers. It runs on your Mac. Your files are not uploaded."
+      content="A free, open-source Mac app that answers questions about your passports, insurance, medical and tax papers, and names the file. The AI runs on your Mac."
     />
     <link rel="canonical" href="https://cogdex.app/" />
     <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
-    <meta name="theme-color" content="#0c0c0d" />
+    <meta name="theme-color" content="#0c0c0d" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#f6f7f5" media="(prefers-color-scheme: light)" />
 
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Cogdex" />
@@ -28,396 +29,105 @@
     <meta name="twitter:image" content="https://cogdex.app/og.png" />
 
     <link rel="stylesheet" href="./styles.css" />
-    <script>document.documentElement.classList.add("js");</script>
     <script defer src="./main.js"></script>
   </head>
-  <body>
-    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
-      <defs>
-        <symbol id="i-scan" viewBox="0 0 24 24"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2M8 12h8" /></symbol>
-        <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2" /><path d="M16 3v4M8 3v4M3 10h18" /></symbol>
-        <symbol id="i-table" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2" /><path d="M3 10h18M3 15h18M9 4v16" /></symbol>
-        <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01" /></symbol>
-        <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" /><path d="M14 3v5h5M9 13h6M9 17h4" /></symbol>
-        <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z" /><path d="M19 17l.7 1.8 1.8.7-1.8.7L19 22l-.7-1.8-1.8-.7 1.8-.7z" /></symbol>
-        <symbol id="i-wifi-off" viewBox="0 0 24 24"><path d="M2 2l20 20M8.5 16.5a5 5 0 0 1 7 0M5 12.9a10 10 0 0 1 5.2-2.8M19 12.9a10 10 0 0 0-2.4-1.7M2 8.8a15 15 0 0 1 4.2-2.6M22 8.8A15 15 0 0 0 11 5M12 20h.01" /></symbol>
-        <symbol id="i-user-off" viewBox="0 0 24 24"><circle cx="10" cy="8" r="4" /><path d="M3 21a7 7 0 0 1 11-5.7M16 16l5 5M21 16l-5 5" /></symbol>
-        <symbol id="i-cpu" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2" /><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4M10 10h4v4h-4z" /></symbol>
-        <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12l5 5L20 7" /></symbol>
-        <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7-10-7-10-7z" /><circle cx="12" cy="12" r="3" /></symbol>
-        <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6" /></symbol>
-        <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" /></symbol>
-      </defs>
-    </svg>
+<body>
+<nav aria-label="Main"><div class="wrap">
+  <a class="brand" href="#top"><img src="./assets/cogdex-mark.png" alt="">Cogdex<span class="meaning">Cognitive Indexer</span></a>
+  <a class="link" href="#what">What it does</a>
+  <a class="link" href="#install">Install</a>
+  <a class="link" href="#faq">FAQ</a>
+  <a class="btn small" href="#install">Download</a>
+</div></nav>
 
-    <header class="nav">
-      <div class="nav-inner">
-        <a class="brand" href="#top" aria-label="Cogdex home">
-          <img class="brand-mark" src="./assets/cogdex-mark.png" alt="" />
-          <span>Cogdex</span>
-        </a>
-        <nav class="nav-links" aria-label="Sections">
-          <a href="#features">What it does</a>
-          <a href="#private">Privacy</a>
-          <a href="#faq">FAQ</a>
-          <a href="https://github.com/InferenceCraft-AI/cogdex">GitHub</a>
-        </nav>
-        <a class="btn btn-small" href="./install.html">Download for Mac</a>
+<main id="top" class="wrap">
+  <div class="hero split">
+  <div class="intro">
+    <p class="eyebrow"><span class="dot" aria-hidden="true"></span>Private AI for your Mac</p>
+    <h1>Index your mind.<br><span class="gradient">Offline.</span></h1>
+    <p class="promise">Ask your documents anything you’d otherwise have to dig for.</p>
+    <p class="sub">A free, open-source app for your passports, insurance, medical and tax papers. The AI runs on your Mac, and your files are not uploaded. Each answer from your documents names the file.</p>
+    <div class="cta">
+      <a class="btn" href="#install">Download for Mac</a>
+      <p class="note">Free · Apple silicon (M1 or newer) · macOS 12 or later · 8 GB memory</p>
+      <p class="phone">On your phone? <a href="mailto:?subject=Cogdex%20for%20your%20Mac&body=https%3A%2F%2Fcogdex.app">Email yourself the link</a></p>
+    </div>
+  </div>
+  <div class="visual">
+    <figure class="window">
+      <div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>Cogdex</span></div>
+      <picture><source media="(prefers-color-scheme: light)" srcset="./assets/chat-light.webp"><img src="./assets/chat-dark.webp" width="1040" height="1308" alt="A chat in Cogdex with three questions: when a passport expires, a car insurance policy number, and what else expires soon. Each answer names its files."></picture>
+    </figure>
+    <p class="note caption windownote">The real app screen. The family and answers are made up.</p>
+    <div class="demo" aria-label="Example questions and answers">
+      <div class="ask"><span aria-hidden="true">✦</span><span id="q">When does Maya’s passport expire?</span></div>
+      <div class="chips" id="chips">
+        <button type="button" aria-pressed="true" data-q="When does Maya’s passport expire?" data-a="Maya’s passport expires on <b>March 14, 2027</b>." data-s="Maya Passport">Passport</button>
+        <button type="button" aria-pressed="false" data-q="What is our car insurance policy number?" data-a="The car insurance policy number is <b>HA-5521-0098</b>." data-s="Car Insurance Card">Car insurance</button>
+        <button type="button" aria-pressed="false" data-q="What is Maya’s blood type?" data-a="Maya’s blood type is <b>O positive</b>." data-s="">Blood type</button>
       </div>
-    </header>
+      <div class="answer" aria-live="polite"><p id="a">Maya’s passport expires on <b>March 14, 2027</b>.</p><span class="source" id="s">Maya Passport</span></div>
+    </div>
+    <p class="note">An example with a made-up family.</p>
 
-    <main id="top">
-      <!-- ============ HERO ============ -->
-      <section class="hero">
-        <div class="hero-glow" aria-hidden="true"></div>
-        <div class="hero-grid" aria-hidden="true"></div>
+  </div>
+  </div>
 
-        <h1 class="reveal">Index your mind.<br /><span class="gradient">Offline.</span></h1>
-        <p class="subhead reveal">Ask your paperwork anything you'd otherwise have to dig for.</p>
-        <p class="lede reveal">
-          Passports, insurance cards, medical and tax papers: Cogdex finds the answer and shows you
-          which file it came from. <strong>Your files never leave your Mac.</strong>
-        </p>
-        <div class="hero-actions reveal">
-          <a class="btn" href="./install.html">Download for Mac <svg class="i"><use href="#i-arrow" /></svg></a>
-          <a class="btn btn-ghost" href="https://github.com/InferenceCraft-AI/cogdex">Open source on GitHub</a>
-        </div>
-        <ul class="hero-proof reveal" aria-label="Privacy promises">
-          <li><svg class="i"><use href="#i-check" /></svg> Free</li>
-          <li><svg class="i"><use href="#i-wifi-off" /></svg> Works offline after setup</li>
-          <li><svg class="i"><use href="#i-user-off" /></svg> No account</li>
-        </ul>
+  <section id="what">
+    <h2>All your important documents, in one place.</h2>
+    <figure class="shot">
+      <picture><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: light)" srcset="./assets/tour-still-light.webp"><source media="(prefers-reduced-motion: reduce)" srcset="./assets/tour-still-dark.webp"><source media="(prefers-color-scheme: light)" srcset="./assets/tour-light.gif"><img src="./assets/tour-dark.gif" width="1100" height="700" loading="lazy" alt="A short tour of Cogdex with made-up data, highlighting Home, Ask, Documents, Saved details, Expiry dates and the notification bell."></picture>
+    </figure>
+    <p class="note caption">The real app, with made-up documents.</p>
+    <div class="grid">
+      <div class="card"><h3>Reads scans and photos</h3><p>PDFs, Word files, spreadsheets and pictures of ID cards, including the printed lines at the bottom of a passport.</p></div>
+      <div class="card"><h3>Shows its source</h3><p>An answer from your documents names the file, so you can check it. If the answer isn’t there, Cogdex says so.</p></div>
+      <div class="card"><h3>Remembers what isn’t on paper</h3><p>Save a blood type, a shoe size or your doctor’s name, and ask for it later.</p></div>
+    </div>
+  </section>
 
-        <figure class="shot-figure reveal">
-          <div class="app">
-            <div class="app-bar" aria-hidden="true">
-              <span class="lights"><i></i><i></i><i></i></span>
-              <span class="app-title">Cogdex</span>
-            </div>
-            <picture>
-              <source media="(max-width: 760px) and (prefers-color-scheme: light)" srcset="./assets/app-answer-light.webp" width="912" height="336" />
-              <source media="(max-width: 760px)" srcset="./assets/app-answer.webp" width="912" height="336" />
-              <source media="(prefers-color-scheme: light)" srcset="./assets/app-ask-light.webp" />
-              <img
-                class="shot"
-                src="./assets/app-ask.webp"
-                width="2400"
-                height="1520"
-                alt="Cogdex answering two questions: Maya's passport expires on March 14, 2027, and the car insurance policy number is HA-5521-0098. Each answer names the document it came from."
-              />
-            </picture>
-          </div>
-          <figcaption>
-            <span class="phone-only">Asked: “What's the car insurance policy number?”<br /></span>
-            The real app. The family and their documents are made up.
-          </figcaption>
-        </figure>
-      </section>
+  <section>
+    <h2>Know before it expires</h2>
+    <p class="lede">Cogdex picks up expiry dates from your documents. Your Mac reminds you six months, three months, one month and one week before.</p>
+    <figure class="shot">
+      <picture><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: light)" srcset="./assets/expiry-light.webp"><source media="(prefers-reduced-motion: reduce)" srcset="./assets/expiry-dark.webp"><source media="(prefers-color-scheme: light)" srcset="./assets/bell-light.gif"><img src="./assets/bell-dark.gif" width="1100" height="700" loading="lazy" alt="The notification bell in Cogdex opening to show what expires soon, then going to the Expiry dates screen."></picture>
+    </figure>
+  </section>
 
-      <!-- ============ QUESTIONS MARQUEE ============ -->
-      <section class="marquee" aria-label="Questions people ask Cogdex">
-        <div class="marquee-track">
-          <span>What's Maya's passport number?</span>
-          <span>When does Maya's passport expire?</span>
-          <span>When does Leo's H-1B visa expire?</span>
-          <span>Give me all the birthdays that you know</span>
-          <span>What's my health insurance member ID?</span>
-          <span>What's our car insurance policy number?</span>
-          <span>What was our 2025 tax refund?</span>
-          <span>What's Maya's passport number?</span>
-          <span>When does Maya's passport expire?</span>
-          <span>When does Leo's H-1B visa expire?</span>
-          <span>Give me all the birthdays that you know</span>
-          <span>What's my health insurance member ID?</span>
-          <span>What's our car insurance policy number?</span>
-          <span>What was our 2025 tax refund?</span>
-        </div>
-      </section>
+  <section id="install">
+    <h2>Install Cogdex</h2>
+    <p class="lede">The first time it opens, Cogdex downloads its AI, about 2 GB. Keep your Mac awake and online until it finishes, and have about 5 GB free.</p>
+    <div class="grid">
+      <div class="card"><span class="num">1</span><h3>Download</h3><p>Get the disk image for Apple silicon.</p></div>
+      <div class="card"><span class="num">2</span><h3>Drag to Applications</h3><p>Open the disk image and drag Cogdex across.</p></div>
+      <div class="card"><span class="num">3</span><h3>Add files and ask</h3><p>Drop in your papers and ask a question.</p></div>
+    </div>
+    <div class="cta" style="text-align:center">
+      <a class="btn" href="https://github.com/cogdex-ai/cogdex-ai.github.io/releases/download/v0.1.2/Cogdex_0.1.2_aarch64.dmg">Download Cogdex 0.1.2</a>
+      <p class="note">By downloading you agree to the <a href="./terms.html">Terms of Use</a>. <a href="./install.html">All install and uninstall steps</a></p>
+    </div>
+  </section>
 
-      <!-- ============ FEATURES ============ -->
-      <section class="section" id="features">
-        <div class="section-head reveal">
-          <p class="kicker">What it does</p>
-          <h2>Answers from your own files.<br />Not from the internet.</h2>
-        </div>
-        <div class="bento">
-          <article class="card reveal">
-            <span class="card-icon"><svg class="i"><use href="#i-scan" /></svg></span>
-            <h3>Reads scans and photos</h3>
-            <p>
-              Snap a picture of an ID card or drop in a scanned PDF. Cogdex reads the text, including
-              the machine-readable lines at the bottom of a passport.
-            </p>
-          </article>
-          <article class="card reveal">
-            <span class="card-icon"><svg class="i"><use href="#i-calendar" /></svg></span>
-            <h3>Does the date math</h3>
-            <p>
-              Ask when something expires, how old someone is, or when you last travelled. Cogdex
-              reads the date from your file, then calculates the rest instead of guessing.
-            </p>
-          </article>
-          <article class="card reveal">
-            <span class="card-icon"><svg class="i"><use href="#i-table" /></svg></span>
-            <h3>Clear, tidy answers</h3>
-            <p>
-              A single fact comes back as one sentence. Lists, like trips or renewals, come back as a
-              neat table you can scan at a glance.
-            </p>
-          </article>
-          <article class="card reveal">
-            <span class="card-icon"><svg class="i"><use href="#i-help" /></svg></span>
-            <h3>Asks when it's unsure</h3>
-            <p>
-              "Insurance number" could mean health or car. Cogdex asks which one you mean instead of
-              picking the wrong card.
-            </p>
-          </article>
-          <article class="card reveal">
-            <span class="card-icon"><svg class="i"><use href="#i-file" /></svg></span>
-            <h3>Shows its source</h3>
-            <p>
-              An answer from your documents names the file it came from, so you can check it. If
-              the answer isn't in your files, it says so rather than making one up.
-            </p>
-          </article>
-        </div>
-      </section>
+  <section id="faq">
+    <h2>Good to know</h2>
+    <div style="margin-top:20px">
+      <details><summary>Does it need the internet?</summary><p>Once, during setup, to download the AI. After that it only goes online if you check for updates in Settings, and that check sends nothing of yours.</p></details>
+      <details><summary>What files can it read?</summary><p>PDF, Word, Excel, PowerPoint, RTF, OpenDocument, CSV, email, web pages, text, Markdown and images including HEIC. A file it can’t read, such as a password-locked PDF, is listed under Documents.</p></details>
+      <details><summary>Can it get things wrong?</summary><p>Yes, as any AI can. That’s why answers from your documents name the file. Check anything important against the original.</p></details>
+      <details><summary>Where is my information kept?</summary><p>Your files stay in your Cogdex folder. The text Cogdex reads and the details you save go into a database in your Library folder. Cogdex does not encrypt that database itself; your Mac’s login and FileVault protect it, and Time Machine backs it up.</p></details>
+      <details><summary>How do I remove it?</summary><p>In Settings, choose Delete everything in Cogdex, then drag the app to the Trash. Your original files are not touched.</p></details>
+      <details><summary>What does it cost?</summary><p>Nothing. It’s free and open source under Apache 2.0. <a href="https://github.com/InferenceCraft-AI/cogdex">Read the code on GitHub</a>.</p></details>
+    </div>
+  </section>
 
-      <!-- ============ DOCUMENTS AND DETAILS ============ -->
-      <section class="section" id="memory">
-        <div class="section-head reveal">
-          <p class="kicker">How it works</p>
-          <h2>Put your papers in one folder. Add what isn't on paper.</h2>
-        </div>
-        <div class="memory">
-          <article class="memory-card reveal">
-            <div class="memory-visual docs" aria-hidden="true">
-              <span class="doc d1"><svg class="i"><use href="#i-file" /></svg> Maya_Passport.pdf</span>
-              <span class="doc d2"><svg class="i"><use href="#i-file" /></svg> 2025_Tax_Return.pdf</span>
-              <span class="doc d3"><svg class="i"><use href="#i-file" /></svg> Insurance_Card.jpg</span>
-            </div>
-            <p class="memory-tag">Documents</p>
-            <h3>Everything you've filed</h3>
-            <p>
-              Drop in PDFs, Word files and photos. Ask in your own words, even if the document
-              says it differently, and Cogdex finds the part that answers you.
-            </p>
-          </article>
-          <article class="memory-card reveal">
-            <div class="memory-visual facts" aria-hidden="true">
-              <span class="fact-line"><svg class="i"><use href="#i-spark" /></svg> Maya's blood type: O positive</span>
-              <span class="fact-line"><svg class="i"><use href="#i-spark" /></svg> Family doctor: Dr. Patel</span>
-              <span class="fact-line"><svg class="i"><use href="#i-spark" /></svg> Sam's shoe size: 10.5</span>
-            </div>
-            <p class="memory-tag">Saved details</p>
-            <h3>Things only you know</h3>
-            <p>
-              Type in what isn't written down anywhere, like a blood type or your doctor's name.
-              Cogdex uses it when you ask.
-            </p>
-          </article>
-        </div>
-      </section>
+  <div class="band">
+    <h2>Your answers, one question away.</h2>
+    <p class="lede">Free and open source. Your documents stay on your Mac.</p>
+    <p class="cta"><a class="btn" href="#install">Download for Mac</a></p>
+  </div>
+</main>
 
-      <!-- ============ ALERTS ============ -->
-      <section class="section alerts">
-        <div class="alerts-copy reveal">
-          <p class="kicker">Expiry dates</p>
-          <h2>Know before it expires.</h2>
-          <p class="section-lede">
-            Cogdex finds the expiry dates in passports, visas, licences and insurance, and your Mac
-            reminds you six months, three months, one month and one week before.
-          </p>
-          <ul class="checks">
-            <li>Dates come from your documents. Nothing to type in.</li>
-            <li>Reminders arrive even when Cogdex is closed.</li>
-            <li>See every date in one list.</li>
-          </ul>
-        </div>
-        <div class="alerts-visual reveal">
-          <div class="notif" aria-hidden="true">
-            <img src="./assets/cogdex-mark.png" alt="" />
-            <div>
-              <p class="notif-app">Cogdex <span>now</span></p>
-              <p class="notif-title">Car Insurance Card expires in 18 days</p>
-              <p class="notif-body">Expiry date: 15 January 2027. Plan the renewal now.</p>
-            </div>
-          </div>
-          <picture>
-            <source media="(prefers-color-scheme: light)" srcset="./assets/app-expiry-light.webp" />
-            <img
-              class="shot shot-card"
-              src="./assets/app-expiry.webp"
-              width="1036"
-              height="628"
-              loading="lazy"
-              alt="A list of expiry dates in Cogdex: car insurance in 18 days, Maya's passport in 2 months, vehicle registration in 4 months, Leo's driver's licence in 5 months."
-            />
-          </picture>
-        </div>
-      </section>
+<footer><div class="wrap">Cogdex is short for Cognitive Indexer.<br>© 2026 Cogdex · <a href="./terms.html">Terms</a> · <a href="https://github.com/InferenceCraft-AI/cogdex">Source</a> · <a href="https://github.com/InferenceCraft-AI/cogdex/security/advisories/new">Security</a> · This website has no trackers, cookies or analytics.</div></footer>
 
-      <!-- ============ PRIVACY ============ -->
-      <section class="section" id="private">
-        <div class="private reveal">
-          <div class="private-copy">
-            <p class="kicker">Private by design</p>
-            <h2>Your files stay on your Mac.</h2>
-            <p class="section-lede">
-              Most AI assistants send your questions to a data centre. Cogdex runs the AI on your own
-              Mac instead. It downloads what it needs once, during setup. After that it only goes
-              online if you check for updates in Settings, and that check sends nothing of yours.
-            </p>
-          </div>
-          <div class="stats">
-            <div><b>0</b><span>files uploaded</span></div>
-            <div><b>0</b><span>accounts to create</span></div>
-            <div><b>0</b><span>cloud AI calls</span></div>
-            <div><b>0</b><span>trackers on this site</span></div>
-          </div>
-        </div>
-
-        <div class="tech-grid">
-          <article class="reveal">
-            <svg class="i"><use href="#i-eye" /></svg>
-            <h3>Open source</h3>
-            <p>Don't take our word for it. Anyone can <a href="https://github.com/InferenceCraft-AI/cogdex">read the code on GitHub</a> and check what Cogdex does.</p>
-          </article>
-          <article class="reveal">
-            <svg class="i"><use href="#i-cpu" /></svg>
-            <h3>The AI runs on your Mac</h3>
-            <p>It uses your Mac's own chip. There is no cloud service behind it and nothing to subscribe to.</p>
-          </article>
-          <article class="reveal">
-            <svg class="i"><use href="#i-trash" /></svg>
-            <h3>Yours to delete</h3>
-            <p>Remove one document, one question, or everything in Cogdex from Settings. Your original files are not touched.</p>
-          </article>
-        </div>
-      </section>
-
-      <!-- ============ HOW ============ -->
-      <section class="section" id="how">
-        <div class="section-head reveal">
-          <p class="kicker">Get started</p>
-          <h2>Three steps, then just ask.</h2>
-        </div>
-        <ol class="steps">
-          <li class="reveal">
-            <span class="step">1</span>
-            <h3>Install Cogdex</h3>
-            <p>One app. On first launch it sets itself up with a one-time download of a few gigabytes.</p>
-          </li>
-          <li class="reveal">
-            <span class="step">2</span>
-            <h3>Add your files</h3>
-            <p>Drop documents, PDFs and photos into your Cogdex folder. Cogdex reads the files it can open.</p>
-          </li>
-          <li class="reveal">
-            <span class="step">3</span>
-            <h3>Ask in plain English</h3>
-            <p>"Which of our passports expire this year?" "What's my blood type?"</p>
-          </li>
-        </ol>
-      </section>
-
-      <!-- ============ FAQ ============ -->
-      <section class="section faq" id="faq">
-        <div class="section-head reveal">
-          <p class="kicker">Questions</p>
-          <h2>Good to know.</h2>
-        </div>
-        <div class="faq-list reveal">
-          <details>
-            <summary>Does it need the internet?</summary>
-            <p>
-              Once, during setup, to download the AI. After that Cogdex stays offline. It only
-              connects if you check for updates in Settings, and that check sends nothing of yours. Your questions and documents never leave your Mac.
-            </p>
-          </details>
-          <details>
-            <summary>What files can it read?</summary>
-            <p>
-              PDF, Word, RTF, OpenDocument, text, Markdown, and images including HEIC. A
-              password-locked PDF, a damaged file, a file with no readable text, and types such as
-              Excel are listed under Documents, in Couldn’t read. For a locked PDF,
-              add an unlocked copy.
-            </p>
-          </details>
-          <details>
-            <summary>Which Macs does it run on?</summary>
-            <p>
-              Macs with Apple silicon (M1 or newer) running macOS 12 or later, with 8 GB of memory and
-              about 5 GB of free space. Intel Macs are not supported.
-            </p>
-          </details>
-          <details>
-            <summary>Can it get things wrong?</summary>
-            <p>
-              It can, as any AI can. That's why an answer from your documents shows the file it came from, ID numbers
-              are shown next to the line of the document they were read from, dates are calculated
-              exactly rather than guessed, and Cogdex says it couldn't find the answer when it isn't
-              in your files. Check anything important against the original document.
-            </p>
-          </details>
-          <details>
-            <summary>Where are my documents stored?</summary>
-            <p>
-              Your files stay in your Cogdex folder. Cogdex keeps the text it reads from them, and what
-              you ask it to remember, in a database in your Library folder. Your documents, questions
-              and answers are not uploaded. Cogdex only goes online for the one-time engine download,
-              or when you check for updates in Settings.
-            </p>
-            <p>
-              Cogdex does not encrypt that database itself. It is protected by your Mac's login and by
-              FileVault if you have it turned on, and Time Machine backs it up like any other file.
-            </p>
-          </details>
-          <details>
-            <summary>How do I remove it?</summary>
-            <p>
-              In Cogdex, open Settings and choose Delete everything in Cogdex. Then drag the app to the Trash.
-              To also remove the private engine and models, follow the
-              <a href="./install.html#uninstall">uninstall steps</a>.
-            </p>
-          </details>
-          <details>
-            <summary>What does it cost?</summary>
-            <p>
-              Nothing. Cogdex is free and open source under the Apache 2.0 licence. The code is
-              <a href="https://github.com/InferenceCraft-AI/cogdex">on GitHub</a>.
-            </p>
-          </details>
-        </div>
-      </section>
-
-      <!-- ============ BETA ============ -->
-      <section class="beta reveal" id="download">
-        <div class="beta-glow" aria-hidden="true"></div>
-        <img class="beta-mark" src="./assets/cogdex-mark.png" alt="" />
-        <h2>Download Cogdex</h2>
-        <p>
-          Free and open source. Your documents stay on your Mac.
-        </p>
-        <a class="btn" href="./install.html">Download for Mac <svg class="i"><use href="#i-arrow" /></svg></a>
-        <ul class="requirements">
-          <li>Apple silicon Mac, macOS 12 or later</li>
-          <li>8 GB of memory</li>
-          <li>About 5 GB of free space</li>
-        </ul>
-      </section>
-    </main>
-
-    <footer class="footer">
-      <div class="footer-inner">
-        <a class="brand" href="#top">
-          <img class="brand-mark" src="./assets/cogdex-mark.png" alt="" />
-          <span>Cogdex</span>
-        </a>
-        <p>Index your mind. Offline.</p>
-        <p class="muted">© 2026 Cogdex · <a href="./terms.html">Terms</a> · <a href="https://github.com/InferenceCraft-AI/cogdex">Source</a> · <a href="https://github.com/InferenceCraft-AI/cogdex/security/advisories/new">Security</a> · This website has no trackers, cookies or analytics.</p>
-      </div>
-    </footer>
-  </body>
+</body>
 </html>
