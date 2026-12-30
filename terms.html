@@ -10,33 +10,28 @@
     />
     <link rel="canonical" href="https://cogdex.app/terms.html" />
     <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
-    <meta name="theme-color" content="#0c0c0d" />
+    <meta name="theme-color" content="#0c0c0d" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#f6f7f5" media="(prefers-color-scheme: light)" />
     <link rel="stylesheet" href="./styles.css" />
   </head>
-  <body>
-    <header class="nav scrolled">
-      <div class="nav-inner">
-        <a class="brand" href="./" aria-label="Cogdex home">
-          <img class="brand-mark" src="./assets/cogdex-mark.png" alt="" />
-          <span>Cogdex</span>
-        </a>
-        <a class="btn btn-small" href="./install.html">Download for Mac</a>
-      </div>
-    </header>
+<body>
+<nav aria-label="Main"><div class="wrap">
+  <a class="brand" href="./"><img src="./assets/cogdex-mark.png" alt="">Cogdex</a>
+  <a class="link" href="./#what">What it does</a>
+  <a class="link" href="./#install">Install</a>
+  <a class="link" href="./#faq">FAQ</a>
+  <a class="btn small" href="./install.html">Download</a>
+</div></nav>
 
-    <main id="top">
-      <section class="section" style="padding-top: 72px; padding-bottom: 96px">
-        <div class="section-head">
-          <p class="kicker">Version 1 · Effective 27 December 2026</p>
-          <h2>Terms of Use</h2>
-          <p class="section-lede">
-            The short version: Cogdex is free and runs on your Mac. Your documents stay
+<main id="top" class="wrap page">
+  <header>
+    <p class="kicker">Version 1 · Effective 27 December 2026</p>
+    <h1>Terms of Use</h1>
+    <p class="lede">The short version: Cogdex is free and runs on your Mac. Your documents stay
             with you, answers can be wrong, and you are responsible for checking anything that
-            matters.
-          </p>
-        </div>
-
-        <div class="prose">
+            matters.</p>
+  </header>
+  <div class="prose">
           <h3>1. Accepting these terms</h3>
           <p>
             These terms cover the Cogdex app for macOS and this website. By downloading, installing
@@ -73,7 +68,7 @@
             </li>
             <li>
               Cogdex connects to the internet during setup to download its engine and AI models.
-              After that it stays offline. It only connects if you tap Check for updates in Setup:
+              After that it stays offline. It only connects if you tap Check for updates in Settings:
               it asks cogdex.app whether a newer version exists, and downloads one from GitHub if
               you agree. That check sends nothing of yours.
             </li>
@@ -84,7 +79,7 @@
               your responsibility.
             </li>
             <li>
-              You can export what Cogdex remembers and delete all of its data from Setup at any
+              You can export what Cogdex remembers and delete all of its data from Settings at any
               time. Deleting Cogdex data does not touch your original files.
             </li>
             <li>
@@ -156,18 +151,8 @@
             This website has no trackers, cookies or analytics.
           </p>
         </div>
-      </section>
-    </main>
+</main>
 
-    <footer class="footer">
-      <div class="footer-inner">
-        <a class="brand" href="./">
-          <img class="brand-mark" src="./assets/cogdex-mark.png" alt="" />
-          <span>Cogdex</span>
-        </a>
-        <p>Index your mind. Offline.</p>
-        <p class="muted">© 2026 Cogdex · <a href="./terms.html">Terms</a> · <a href="https://github.com/InferenceCraft-AI/cogdex">Source</a> · <a href="https://github.com/InferenceCraft-AI/cogdex/security/advisories/new">Security</a> · This website has no trackers, cookies or analytics.</p>
-      </div>
-    </footer>
-  </body>
+<footer><div class="wrap">© 2026 Cogdex, the Cognitive Indexer · <a href="./terms.html">Terms</a> · <a href="https://github.com/InferenceCraft-AI/cogdex">Source</a> · <a href="https://github.com/InferenceCraft-AI/cogdex#Apache-2.0-1-ov-file">Apache-2.0 license</a> · <a href="https://github.com/InferenceCraft-AI/cogdex/security/advisories/new">Security</a> · This website has no trackers, cookies or analytics.</div></footer>
+</body>
 </html>
