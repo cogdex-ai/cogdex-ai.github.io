@@ -32,9 +32,27 @@
     <script defer src="./main.js"></script>
   </head>
 <body>
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <defs>
+        <symbol id="i-scan" viewBox="0 0 24 24"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2M8 12h8" /></symbol>
+        <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2" /><path d="M16 3v4M8 3v4M3 10h18" /></symbol>
+        <symbol id="i-table" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2" /><path d="M3 10h18M3 15h18M9 4v16" /></symbol>
+        <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01" /></symbol>
+        <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" /><path d="M14 3v5h5M9 13h6M9 17h4" /></symbol>
+        <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z" /><path d="M19 17l.7 1.8 1.8.7-1.8.7L19 22l-.7-1.8-1.8-.7 1.8-.7z" /></symbol>
+        <symbol id="i-wifi-off" viewBox="0 0 24 24"><path d="M2 2l20 20M8.5 16.5a5 5 0 0 1 7 0M5 12.9a10 10 0 0 1 5.2-2.8M19 12.9a10 10 0 0 0-2.4-1.7M2 8.8a15 15 0 0 1 4.2-2.6M22 8.8A15 15 0 0 0 11 5M12 20h.01" /></symbol>
+        <symbol id="i-user-off" viewBox="0 0 24 24"><circle cx="10" cy="8" r="4" /><path d="M3 21a7 7 0 0 1 11-5.7M16 16l5 5M21 16l-5 5" /></symbol>
+        <symbol id="i-cpu" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2" /><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4M10 10h4v4h-4z" /></symbol>
+        <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12l5 5L20 7" /></symbol>
+        <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7-10-7-10-7z" /><circle cx="12" cy="12" r="3" /></symbol>
+        <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6" /></symbol>
+        <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" /></symbol>
+      </defs>
+    </svg>
 <nav aria-label="Main"><div class="wrap">
   <a class="brand" href="#top"><img src="./assets/cogdex-mark.png" alt="">Cogdex</a>
   <a class="link" href="#what">What it does</a>
+  <a class="link" href="#private">Privacy</a>
   <a class="link" href="#install">Install</a>
   <a class="link" href="#faq">FAQ</a>
   <a class="btn small" href="#install">Download</a>
@@ -73,25 +91,63 @@
   </div>
   </div>
 
+  <ul class="badges"><li><svg class="i" aria-hidden="true"><use href="#i-wifi-off"/></svg>Keeps working offline</li><li><svg class="i" aria-hidden="true"><use href="#i-user-off"/></svg>No account</li><li><svg class="i" aria-hidden="true"><use href="#i-file"/></svg>Your files stay here</li></ul>
+
+  <div class="marquee" role="region" aria-label="Questions you could ask"><div class="track"><ul><li>What’s Maya’s passport number?</li><li>When does Maya’s passport expire?</li><li>When does Leo’s H-1B visa expire?</li><li>Give me all the birthdays that you know</li><li>What’s my health insurance member ID?</li><li>What’s our car insurance policy number?</li><li>What was our 2025 tax refund?</li></ul><ul aria-hidden="true"><li>What’s Maya’s passport number?</li><li>When does Maya’s passport expire?</li><li>When does Leo’s H-1B visa expire?</li><li>Give me all the birthdays that you know</li><li>What’s my health insurance member ID?</li><li>What’s our car insurance policy number?</li><li>What was our 2025 tax refund?</li></ul></div></div>
+
   <section id="what">
+    <p class="kicker center">What it does</p>
+    <h2>Answers from your own files.<br>Not from the internet.</h2>
+    <div class="grid cards">
+      <div class="card"><svg class="i" aria-hidden="true"><use href="#i-scan"/></svg><h3>Reads scans and photos</h3><p>Snap a picture of an ID card or drop in a scanned PDF. Cogdex reads the text, including the machine-readable lines at the bottom of a passport.</p></div>
+      <div class="card"><svg class="i" aria-hidden="true"><use href="#i-calendar"/></svg><h3>Does the date math</h3><p>Ask when something expires, how old someone is, or when you last travelled. Once the date is in your files, Cogdex works out the rest.</p></div>
+      <div class="card"><svg class="i" aria-hidden="true"><use href="#i-table"/></svg><h3>Clear, tidy answers</h3><p>A single fact comes back as one sentence. Lists, like trips or renewals, come back as a neat table you can scan at a glance.</p></div>
+      <div class="card"><svg class="i" aria-hidden="true"><use href="#i-help"/></svg><h3>Asks when it’s unsure</h3><p>“Insurance number” could mean health or car. Cogdex asks which one you mean instead of picking the wrong card.</p></div>
+      <div class="card"><svg class="i" aria-hidden="true"><use href="#i-eye"/></svg><h3>Shows its source</h3><p>An answer from your documents names the file it came from, so you can check it. If it can’t find the answer, it says so.</p></div>
+    </div>
+  </section>
+
+  <section>
     <h2>All your important documents, in one place.</h2>
     <figure class="shot">
       <picture><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: light)" srcset="./assets/tour-still-light.webp"><source media="(prefers-reduced-motion: reduce)" srcset="./assets/tour-still-dark.webp"><source media="(prefers-color-scheme: light)" srcset="./assets/tour-light.gif"><img src="./assets/tour-dark.gif" width="1100" height="700" loading="lazy" alt="A short tour of Cogdex with made-up data, highlighting Home, Ask, Documents, Saved details, Expiry dates and the notification bell."></picture>
     </figure>
     <p class="note caption">The real app, with made-up documents.</p>
-    <div class="grid">
-      <div class="card"><h3>Reads scans and photos</h3><p>PDFs, Word files, spreadsheets and pictures of ID cards, including the printed lines at the bottom of a passport.</p></div>
-      <div class="card"><h3>Shows its source</h3><p>An answer from your documents names the file, so you can check it. If the answer isn’t there, Cogdex says so.</p></div>
-      <div class="card"><h3>Remembers what isn’t on paper</h3><p>Save a blood type, a shoe size or your doctor’s name, and ask for it later.</p></div>
+  </section>
+
+  <section id="memory">
+    <p class="kicker center">How it remembers</p>
+    <h2>Two kinds of memory, like yours.</h2>
+    <p class="lede">You remember some things by looking them up, and others because someone told you. Cogdex works the same way.</p>
+    <div class="grid two">
+      <div class="card"><ul class="tags"><li>Maya_Passport.pdf</li><li>2025_Tax_Return.pdf</li><li>Insurance_Card.jpg</li></ul>
+        <p class="kicker">Document memory</p><h3>Everything you’ve filed</h3><p>Drop documents, PDFs and photos into your Cogdex folder. Cogdex reads the files it can open and, when you ask a question, finds the passage that answers it, even if you use different words than the document does.</p></div>
+      <div class="card"><ul class="tags"><li>My blood type is O positive</li><li>Our family doctor is Dr. Patel</li><li>The Wi-Fi password is on the router</li></ul>
+        <p class="kicker">Fact memory</p><h3>Things you tell it</h3><p>Some things aren’t written down anywhere. Tell Cogdex once, like your blood type or your doctor’s name, and it remembers what you said.</p></div>
     </div>
   </section>
 
   <section>
+    <p class="kicker center">Expiry alerts</p>
     <h2>Know before it expires</h2>
     <p class="lede">Cogdex picks up expiry dates from your documents. Your Mac reminds you six months, three months, one month and one week before.</p>
+    <ul class="badges"><li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Found automatically in your documents.</li><li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>One reminder per milestone, never a flood.</li><li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>What needs attention is behind the bell.</li></ul>
     <figure class="shot">
       <picture><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: light)" srcset="./assets/expiry-light.webp"><source media="(prefers-reduced-motion: reduce)" srcset="./assets/expiry-dark.webp"><source media="(prefers-color-scheme: light)" srcset="./assets/bell-light.gif"><img src="./assets/bell-dark.gif" width="1100" height="700" loading="lazy" alt="The notification bell in Cogdex opening to show what expires soon, then going to the Expiry dates screen."></picture>
     </figure>
+  </section>
+
+  <section id="private">
+    <p class="kicker center">Private by design</p>
+    <h2>Your files stay on this Mac.</h2>
+    <p class="lede">Most AI assistants send your questions to a data centre. Cogdex doesn’t: the AI model, the search index and your documents all live on your Mac. Setup downloads the engine once. After that Cogdex stays offline. It only connects if you tap Check for updates in Settings, and that check sends nothing of yours.</p>
+    <ul class="stats"><li><b>0</b>files uploaded</li><li><b>0</b>accounts to create</li><li><b>0</b>cloud AI calls</li><li><b>0</b>trackers on this site</li></ul>
+    <div class="grid two">
+      <div class="card"><svg class="i" aria-hidden="true"><use href="#i-cpu"/></svg><h3>A local AI model</h3><p>A local AI model runs on your Mac’s own chip. No API keys and no cloud calls.</p></div>
+      <div class="card"><svg class="i" aria-hidden="true"><use href="#i-file"/></svg><h3>An index on your disk</h3><p>Documents are split into passages and embedded into a SQLite file in your Library folder.</p></div>
+      <div class="card"><svg class="i" aria-hidden="true"><use href="#i-spark"/></svg><h3>Hybrid search</h3><p>Meaning-based and keyword search are blended, so exact numbers and loose wording both land.</p></div>
+      <div class="card"><svg class="i" aria-hidden="true"><use href="#i-trash"/></svg><h3>Yours to delete</h3><p>Delete a chat, a saved detail, or everything in Cogdex. You can save a copy of your saved details first.</p></div>
+    </div>
   </section>
 
   <section id="install">
