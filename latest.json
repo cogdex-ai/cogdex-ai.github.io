@@ -1,11 +1,11 @@
 {
-  "version": "0.1.2",
-  "notes": "Reads Form 1040 totals so a tax return amount can be answered.",
-  "pub_date": "2026-12-28T00:26:04Z",
+  "version": "0.1.3",
+  "notes": "Reads many more kinds of ID, bill and insurance card, gives shorter and more careful answers, and lets you check details before they are saved.",
+  "pub_date": "2026-12-31T00:35:41Z",
   "platforms": {
     "darwin-aarch64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUNC9oMTZidkJGV2xjR0JLOXJEam01dmYzcTN5YVRUUU1VY1prWHB0SnFPTmozVk55T2xqSmdHUi9OeEJ5ak9NQXd4RHYvS2dFRkhZOHRZNlgzYzhhZ0ZaQWJvK3lPL0FZPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4NDE3NTU2CWZpbGU6Q29nZGV4LmFwcC50YXIuZ3oKL0gyVDdZYVJzMFZSL0NPN21sOWNYTTlNcWljTnBDcGc1LzQ4SWJLVXR4VURML1JEdDh5N1RjS041dmdDNVdsMUNwMXpaNW5lNFNhRXUzNmxlU0phRFE9PQo=",
-      "url": "https://github.com/cogdex-ai/cogdex-ai.github.io/releases/download/v0.1.2/Cogdex_0.1.2_aarch64.app.tar.gz"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUNC9oMTZidkJGV3FpUDBzY3Fvb016dXNWeTJhWi80Y3hDeEFyMUZ6NnR5d2dKNGFZVzQ2RTJpVm9aajgvbi9wMEtWRytaMi90a1RXSFdNV1ZvUENKeE9hNkh2WFd4bmdJPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4Njc3MzQxCWZpbGU6Q29nZGV4LmFwcC50YXIuZ3oKTVdTZ29tZ2VCMHNuUGNFeVk0TjR1dkFlWWUvSnJRRUUwN0dCNXB3MUNzbGNCODlYbzlTeVJKd2dPWjJoOFdIbGNKcmlkeHpwTTh3ZE1RZlJZc2RsQkE9PQo=",
+      "url": "https://github.com/cogdex-ai/cogdex-ai.github.io/releases/download/v0.1.3/Cogdex_0.1.3_aarch64.app.tar.gz"
     }
   }
 }
