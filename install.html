@@ -27,9 +27,8 @@
   <header>
     <p class="kicker">Mac</p>
     <h1>Install Cogdex on your Mac</h1>
-    <p class="lede">One app. Your documents are not uploaded. First launch needs the internet once to
-            download the private engine (about 2 GB). After that Cogdex stays offline. It only
-            connects if you check for updates in Settings, and that check sends nothing of yours.</p>
+    <p class="lede">Setup downloads the AI once, about 2 GB. After that Cogdex works offline, and your
+            documents stay on your Mac.</p>
   </header>
 
   <div class="grid" id="download">
@@ -46,7 +45,6 @@
             </p>
             <p class="note">
               By downloading you agree to the <a href="./terms.html">Terms of Use</a>.
-              Cogdex asks you to accept them again the first time it opens.
             </p>
       </div>
       <div class="card">
@@ -57,83 +55,34 @@
       <div class="card">
             <span class="num">3</span>
             <h3>Open Cogdex</h3>
-            <p>
-              Double-click Cogdex in Applications. The first time, macOS stops it with a warning.
-              That is expected: <a href="#first-open">allow it once</a> with the steps below.
-            </p>
+            <p>Double-click Cogdex in Applications. If your Mac asks whether to open it, click <strong>Open</strong>.</p>
       </div>
   </div>
 
-  <section id="first-open">
-    <h2>If macOS won’t open Cogdex</h2>
-    <p class="lede">Cogdex is in beta and Apple has not checked it yet, so your Mac asks you to
-            allow it yourself. You do this once after installing.</p>
-    <div class="prose">
-          <ol>
-            <li>Double-click Cogdex. When the warning appears, click <strong>Done</strong> or
-              <strong>Cancel</strong>, not <strong>Move to Trash</strong>.</li>
-            <li>Open <strong>System Settings → Privacy &amp; Security</strong>. On macOS 12 it is
-              <strong>System Preferences → Security &amp; Privacy → General</strong>.</li>
-            <li>Scroll down to the message about Cogdex and click <strong>Open Anyway</strong>.
-              It stays there for about an hour after you try to open the app.</li>
-            <li>Confirm with your Mac password or Touch ID, and click <strong>Open Anyway</strong> or
-              <strong>Open</strong> if asked again.</li>
-          </ol>
-          <p>
-            Only do this for a copy you downloaded from this site or from
-            <a href="https://github.com/InferenceCraft-AI/cogdex/releases">our GitHub page</a>.
-          </p>
-        </div>
-  </section>
-
   <section>
-    <h2>Keep Cogdex open until setup finishes</h2>
-    <p class="lede">The first time it opens, Cogdex downloads its private AI, about 2 GB. Keep the Mac
-            awake and online. macOS may ask to let Cogdex read your Documents folder;
-            allow it so the app can watch Cogdex_Sync. When every step says Ready, drop files
-            into your Cogdex folder and ask a question.</p>
-  </section>
-
-  <section>
-    <h2>Where Cogdex keeps things</h2>
-    <div class="prose">
-          <p>
-            Everything stays on your Mac. Cogdex keeps the text it reads from your documents,
-            your questions and your saved details in a database in your Library folder.
-          </p>
-          <p>
-            <strong>Cogdex does not encrypt that database itself.</strong> It is protected by your
-            Mac's login password and by FileVault, if it is on (System Settings → Privacy &amp;
-            Security → FileVault). Time Machine backs it up like any other file, so a backup disk
-            holds a copy too. Anyone who can sign in to your Mac account can read it.
-          </p>
-        </div>
+    <h2>Let setup finish</h2>
+    <p class="lede">Keep Cogdex open and your Mac awake and online while it downloads. If macOS asks, allow
+            Cogdex to read your Documents folder. When every step says Ready, put files in your
+            Cogdex folder and ask a question.</p>
   </section>
 
   <section id="uninstall">
-    <h2>Remove Cogdex completely</h2>
+    <h2>Remove Cogdex</h2>
     <div class="prose">
           <ol>
-            <li>
-              In Cogdex, open <strong>Settings</strong>, choose <strong>Save a copy</strong> if you want your
-              saved details, then <strong>Delete everything in Cogdex</strong>. This removes your
-              documents from Cogdex, along with your questions, saved details and reminders. Your original files are not touched.
-            </li>
-            <li>Quit Cogdex and drag it from Applications to the Trash.</li>
-            <li>
-              To also remove the private engine and the AI models (about 3 GB), open Finder,
-              choose <strong>Go → Go to Folder</strong>, and move each of these to the Trash:
-              <ul>
-                <li><code>~/Library/Application Support/Cogdex</code></li>
-                <li><code>~/Library/Logs/Cogdex</code></li>
-                <li><code>~/Library/LaunchAgents/ai.cogdex.expiry.plist</code> (expiry reminders)</li>
-                <li><code>~/Library/Caches/com.cogdex.app</code></li>
-                <li><code>~/Library/WebKit/com.cogdex.app</code></li>
-                <li><code>~/Library/Preferences/com.cogdex.app.plist</code></li>
-              </ul>
-            </li>
-            <li>Empty the Trash. Your Cogdex folder of documents is yours to keep or delete.</li>
+            <li>Open <strong>Settings</strong>. To keep your saved details, choose <strong>Save a copy</strong> first.</li>
+            <li>Choose <strong>Uninstall…</strong> and type <strong>uninstall</strong> to confirm.</li>
+            <li>Empty the Trash.</li>
           </ol>
+          <p>
+            This removes the app, its AI (about 3 GB) and everything it saved. Your documents stay, and so does
+            Ollama if you installed it yourself. A small <code>.ollama</code> settings folder can stay too.
+          </p>
+          <p>
+            <strong>Already dragged Cogdex to the Trash?</strong> Its AI and the text it saved are still there.
+            In Finder, choose <strong>Go → Go to Folder</strong>, enter
+            <code>~/Library/Application Support/Cogdex</code>, and move that folder to the Trash.
+          </p>
         </div>
   </section>
 </main>
