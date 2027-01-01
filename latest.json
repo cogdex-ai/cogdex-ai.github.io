@@ -1,11 +1,11 @@
 {
-  "version": "0.1.3",
-  "notes": "Reads many more kinds of ID, bill and insurance card, gives shorter and more careful answers, and lets you check details before they are saved.",
-  "pub_date": "2026-12-31T00:35:41Z",
+  "version": "0.1.4",
+  "notes": "Answers better in long chats, takes more care not to mix up people's details, opens every document it names, and can be fully uninstalled from Settings.",
+  "pub_date": "2027-01-01T03:14:18Z",
   "platforms": {
     "darwin-aarch64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUNC9oMTZidkJGV3FpUDBzY3Fvb016dXNWeTJhWi80Y3hDeEFyMUZ6NnR5d2dKNGFZVzQ2RTJpVm9aajgvbi9wMEtWRytaMi90a1RXSFdNV1ZvUENKeE9hNkh2WFd4bmdJPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4Njc3MzQxCWZpbGU6Q29nZGV4LmFwcC50YXIuZ3oKTVdTZ29tZ2VCMHNuUGNFeVk0TjR1dkFlWWUvSnJRRUUwN0dCNXB3MUNzbGNCODlYbzlTeVJKd2dPWjJoOFdIbGNKcmlkeHpwTTh3ZE1RZlJZc2RsQkE9PQo=",
-      "url": "https://github.com/cogdex-ai/cogdex-ai.github.io/releases/download/v0.1.3/Cogdex_0.1.3_aarch64.app.tar.gz"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUNC9oMTZidkJGV2xpZFBWY0VKUXRwc0tWWHJtZ3ZXYmZDRVg2VWQ1dERLUGNmSnlQUVRLNk9NT2pocHVlbGFsc21uRmc2K0dGczV1UitKY0EyL3BoTEs4MDNzQmM1d1EwPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4NzczMjU4CWZpbGU6Q29nZGV4LmFwcC50YXIuZ3oKbG9DVVdMa3Y0YWlmSDB4em83Y3lETndSWEhpcm0xYlVIL1g2T0VxSk05TkxiUlBiZnVWNUhrSDlubzg5QVZjMW1vaDBKVlBjRENWZTFyQnRDbERVQ0E9PQo=",
+      "url": "https://github.com/cogdex-ai/cogdex-ai.github.io/releases/download/v0.1.4/Cogdex_0.1.4_aarch64.app.tar.gz"
     }
   }
 }
