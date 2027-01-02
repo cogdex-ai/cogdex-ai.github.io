@@ -8,3 +8,16 @@ document.getElementById("chips").addEventListener("click", function (event) {
   var s = document.getElementById("s");
   s.textContent = b.dataset.s || "From your saved details";
 });
+
+// A large play button until the demo starts; without JavaScript the video keeps its own controls.
+for (const box of document.querySelectorAll(".demo-video")) {
+  const video = box.querySelector("video"), button = box.querySelector("button");
+  video.controls = false;
+  button.hidden = false;
+  button.addEventListener("click", () => {
+    button.hidden = true;
+    video.controls = true;
+    video.focus();
+    video.play().catch(() => {});
+  });
+}
